@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --deep-navy: #14243A; --dark-navy: #0B1728; --warm-cream: #F5F0E6; --soft-cream: #FAF8F2;
@@ -105,6 +106,10 @@
   </main>
 
   <script>
+    const SUPABASE_URL = "https://lfgfyqgkadrgxzznhdbc.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_66I2n9vEF-cPzUWIWIC8ig_F5-ARtcM";
+    const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
     const params = new URLSearchParams(window.location.search);
     const postId = params.get('id');
     const posts = JSON.parse(localStorage.getItem('munatlas_posts') || '[]');
@@ -129,7 +134,11 @@
       `;
     }
 
-    window.vote = function(d) { if (d > 0) post.upvotes += 1; else post.downvotes += 1; savePosts(); renderPost(); };
+    window.vote = function(d) {
+      if (d > 0) post.upvotes += 1; else post.downvotes += 1;
+      savePosts(); renderPost();
+      if (sb) sb.from('tea_posts').update({ upvotes: post.upvotes, downvotes: post.downvotes }).eq('id', post.id).then(() => {});
+    };
     window.replyTo = function(cid) {
       const text = prompt('Write your reply:');
       if (!text || !text.trim()) return;
@@ -159,14 +168,20 @@
     document.getElementById('commentForm').addEventListener('submit', (e) => {
       e.preventDefault();
       if (!post) return;
-      post.comments.push({
+      const newComment = {
         id: 'c-' + Date.now(),
         author: document.getElementById('commentAuthor').value.trim() || 'anonymous_delegate',
         date: new Date().toISOString().slice(0, 10),
         text: document.getElementById('commentText').value.trim(),
         replies: []
-      });
+      };
+      post.comments.push(newComment);
       savePosts(); e.target.reset(); renderComments();
+      if (sb) {
+        sb.from('tea_comments').insert([{
+          post_id: post.id, author: newComment.author, text: newComment.text
+        }]).then(() => {});
+      }
     });
 
     const related = posts.filter(p => !post || p.id !== post.id).slice(0, 4);
@@ -174,6 +189,16 @@
     document.getElementById('hamburgerBtn').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('open'));
 
     renderPost(); renderComments();
+    if (sb && post) {
+      sb.from('tea_comments').select('*').eq('post_id', post.id).order('created_at', { ascending: true }).then(({ data, error }) => {
+        if (!error && data && data.length > 0) {
+          post.comments = data.map(c => ({
+            id: c.id, author: c.author, date: (c.created_at || '').slice(0, 10), text: c.text, replies: []
+          }));
+          savePosts(); renderComments();
+        }
+      });
+    }
   </script>
 </body>
 </html>

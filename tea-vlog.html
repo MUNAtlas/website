@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --deep-navy: #14243A; --dark-navy: #0B1728; --warm-cream: #F5F0E6; --soft-cream: #FAF8F2;
@@ -247,6 +248,13 @@
   </div>
 
   <script>
+    // Optional Supabase Configuration (replace with your public Project URL & Anon Key)
+    const SUPABASE_URL = "https://lfgfyqgkadrgxzznhdbc.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_66I2n9vEF-cPzUWIWIC8ig_F5-ARtcM";
+    const sb = (SUPABASE_URL !== "YOUR_SUPABASE_URL" && window.supabase)
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
     const CATEGORIES = ["All", "General MUN Discussion", "Conference Reviews", "Delegate Experiences", "Executive Board Experiences", "MUN Gossip", "Advice and Preparation", "Recruitment and Opportunities", "Memes and Humour"];
     let activeCategory = "All";
     let activeSort = "trending";
@@ -270,6 +278,9 @@
       if (!p) return;
       if (delta > 0) p.upvotes += 1; else p.downvotes += 1;
       savePosts(posts); renderFeed();
+      if (sb) {
+        sb.from('tea_posts').update({ upvotes: p.upvotes, downvotes: p.downvotes }).eq('id', id).then(() => {});
+      }
     };
     window.sharePost = function(id) {
       const url = window.location.origin + window.location.pathname.replace('tea-vlog.html', '') + 'discussion.html?id=' + encodeURIComponent(id);
@@ -342,12 +353,32 @@
         link: document.getElementById('postLink').value.trim(),
         upvotes: 1, downvotes: 0, comments: []
       });
-      savePosts(posts); modal.classList.remove('open'); e.target.reset();
+      savePosts(posts);
+      if (sb) {
+        sb.from('tea_posts').insert([{
+          title: posts[0].title, category: posts[0].category, author: posts[0].author,
+          content: posts[0].content, link: posts[0].link || null, upvotes: 1, downvotes: 0
+        }]).then(({ error }) => { if (error) console.warn('Supabase insert:', error.message); });
+      }
+      modal.classList.remove('open'); e.target.reset();
       document.getElementById('postPreviewBox').style.display = 'none'; renderFeed();
     });
     document.getElementById('hamburgerBtn').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('open'));
 
     renderCategories(); renderFeed();
+    if (sb) {
+      sb.from('tea_posts').select('*').order('created_at', { ascending: false }).then(({ data, error }) => {
+        if (!error && data && data.length > 0) {
+          const mapped = data.map(r => ({
+            id: r.id, title: r.title, category: r.category, author: r.author,
+            date: (r.created_at || '').slice(0, 10), content: r.content, link: r.link || '',
+            upvotes: r.upvotes || 1, downvotes: r.downvotes || 0, comments: []
+          }));
+          savePosts(mapped);
+          renderFeed();
+        }
+      });
+    }
   </script>
 </body>
 </html>
