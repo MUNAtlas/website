@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore MUNs — MUNAtlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --un-blue: #009EDB;
+      --un-blue-hover: #0087BD;
+      --deep-navy: #003366;
+      --white: #FFFFFF;
+      --pale-blue: #F2F8FC;
+      --soft-grey: #F1F3F5;
+      --border-subtle: #E4E7EC;
+      --dark-text: #202B38;
+      --secondary-text: #667085;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
+      --shadow-sm: 0 2px 8px rgba(16, 24, 40, 0.06);
+      --shadow-md: 0 8px 24px rgba(0, 51, 102, 0.08);
+      --transition: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--dark-text);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; color: var(--deep-navy); letter-spacing: -0.02em; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    .demo-banner {
+      background: var(--pale-blue);
+      border-bottom: 1px solid #D9ECF7;
+      color: var(--deep-navy);
+      font-size: 0.8125rem;
+      padding: 8px 16px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .demo-badge {
+      background: var(--un-blue);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--deep-navy); }
+    .brand-icon { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, var(--deep-navy), var(--un-blue)); display: grid; place-items: center; color: var(--white); }
+    .nav-links { display: flex; align-items: center; gap: 6px; list-style: none; }
+    .nav-links a { padding: 8px 13px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 500; color: var(--secondary-text); transition: var(--transition); }
+    .nav-links a:hover, .nav-links a.active { color: var(--deep-navy); background: var(--pale-blue); }
+    .nav-links a.active { color: var(--un-blue); font-weight: 600; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; border: 1px solid transparent; transition: var(--transition); white-space: nowrap;
+    }
+    .btn-primary { background: var(--un-blue); color: var(--white); }
+    .btn-primary:hover { background: var(--un-blue-hover); }
+    .btn-secondary { background: var(--white); color: var(--deep-navy); border-color: var(--border-subtle); }
+    .btn-secondary:hover { background: var(--soft-grey); }
+    .btn-sm { padding: 7px 12px; font-size: 0.825rem; }
+
+    .hamburger { display: none; background: none; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 8px; cursor: pointer; color: var(--deep-navy); }
+    .mobile-menu { display: none; flex-direction: column; padding: 12px 24px 20px; border-top: 1px solid var(--border-subtle); background: var(--white); gap: 4px; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { padding: 11px 12px; border-radius: var(--radius-sm); font-weight: 500; }
+    .mobile-menu a.active { background: var(--pale-blue); color: var(--un-blue); font-weight: 600; }
+
+    /* Page Header */
+    .page-header {
+      background: var(--pale-blue);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 40px 0 32px;
+    }
+    .page-header h1 { font-size: 2rem; margin-bottom: 8px; }
+    .page-header p { color: var(--secondary-text); max-width: 640px; }
+
+    /* Explore Layout */
+    .explore-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 32px;
+      padding: 36px 0 72px;
+      align-items: start;
+    }
+    .filter-panel {
+      background: var(--white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      position: sticky;
+      top: 88px;
+    }
+    .filter-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border-subtle);
+    }
+    .filter-group { margin-bottom: 16px; }
+    .filter-group label {
+      display: block; font-size: 0.8rem; font-weight: 600; color: var(--deep-navy); margin-bottom: 6px;
+    }
+    .filter-group input, .filter-group select {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm); font-size: 0.875rem; background: var(--white); color: var(--dark-text);
+    }
+    .filter-group input:focus, .filter-group select:focus { outline: none; border-color: var(--un-blue); }
+
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 20px; flex-wrap: wrap;
+    }
+    .search-box {
+      flex: 1; min-width: 240px; display: flex; align-items: center; gap: 8px;
+      padding: 9px 14px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--white);
+    }
+    .search-box input { border: none; outline: none; width: 100%; font-size: 0.9rem; }
+    .mobile-filter-btn { display: none; }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .mun-card {
+      background: var(--white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-xs);
+      transition: var(--transition);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .mun-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: #B9DEF2; }
+    .mun-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .mun-logo {
+      width: 46px; height: 46px; border-radius: var(--radius-md); background: var(--pale-blue);
+      border: 1px solid #D9ECF7; display: grid; place-items: center; font-family: 'Manrope', sans-serif;
+      font-weight: 800; color: var(--deep-navy); font-size: 0.95rem;
+    }
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; }
+    .badge-open { background: #ECFDF3; color: #027A48; }
+    .badge-soon { background: #FFFAEB; color: #B54708; }
+    .badge-closed { background: var(--soft-grey); color: var(--secondary-text); }
+    .badge-verified { background: var(--pale-blue); color: var(--un-blue); }
+
+    .mun-card h3 { font-size: 1.12rem; margin-bottom: 6px; }
+    .mun-meta { font-size: 0.84rem; color: var(--secondary-text); display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+    .mun-desc { font-size: 0.875rem; color: var(--secondary-text); margin-bottom: 14px; }
+    .mun-links { display: flex; gap: 12px; font-size: 0.8rem; margin-bottom: 14px; }
+    .mun-links a { color: var(--un-blue); font-weight: 500; }
+    .mun-links a:hover { text-decoration: underline; }
+    .mun-card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 12px; border-top: 1px solid var(--border-subtle);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 56px 24px;
+      background: var(--pale-blue);
+      border: 1px dashed #B9DEF2;
+      border-radius: var(--radius-lg);
+    }
+    .empty-state h3 { margin-bottom: 8px; }
+    .empty-state p { color: var(--secondary-text); margin-bottom: 16px; }
+
+    .footer { background: var(--white); border-top: 1px solid var(--border-subtle); padding: 36px 0; color: var(--secondary-text); font-size: 0.875rem; }
+    .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 960px) {
+      .explore-layout { grid-template-columns: 1fr; }
+      .filter-panel { display: none; position: static; }
+      .filter-panel.open { display: block; margin-bottom: 20px; }
+      .mobile-filter-btn { display: inline-flex; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-actions .btn-secondary { display: none; }
+      .hamburger { display: inline-flex; }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <span class="demo-badge">Demo Data</span>
+    <span>Displaying demonstration conferences for <strong>Ahmedabad, India</strong>.</span>
+  </div>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>
+        </span>
+        MUNAtlas
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explore.html" class="active">Explore MUNs</a></li>
+        <li><a href="tea-vlog.html">Tea Vlog</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="add-mun.html">Add an MUN</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="add-mun.html" class="btn btn-secondary btn-sm">List Conference</a>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="explore.html" class="active">Explore MUNs</a>
+      <a href="tea-vlog.html">Tea Vlog</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="add-mun.html">Add an MUN</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <h1>Explore MUNs</h1>
+      <p>Search, filter, and compare Model United Nations conferences. Currently populated with demonstration listings for Ahmedabad.</p>
+    </div>
+  </header>
+
+  <main class="container explore-layout">
+    <aside class="filter-panel" id="filterPanel">
+      <div class="filter-header">
+        <strong>Filters</strong>
+        <button type="button" class="btn btn-secondary btn-sm" id="resetFiltersBtn">Reset</button>
+      </div>
+      <div class="filter-group">
+        <label for="filterCity">City</label>
+        <select id="filterCity">
+          <option value="">All Cities</option>
+          <option value="Ahmedabad">Ahmedabad</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filterMonth">Month</label>
+        <input type="month" id="filterMonth" />
+      </div>
+      <div class="filter-group">
+        <label for="filterTime">Timeframe</label>
+        <select id="filterTime">
+          <option value="">All (Upcoming &amp; Past)</option>
+          <option value="upcoming">Upcoming Only</option>
+          <option value="past">Past Only</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filterReg">Registration Status</label>
+        <select id="filterReg">
+          <option value="">Any Status</option>
+          <option value="Open">Open</option>
+          <option value="Coming Soon">Coming Soon</option>
+          <option value="Closed">Closed</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filterType">Conference Type</label>
+        <select id="filterType">
+          <option value="">All Types</option>
+          <option value="Collegiate">Collegiate</option>
+          <option value="High School">High School</option>
+          <option value="University & High School">University &amp; High School</option>
+          <option value="Crisis">Crisis</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filterRating">Minimum Rating</label>
+        <select id="filterRating">
+          <option value="0">Any Rating</option>
+          <option value="4.5">4.5+ Stars</option>
+          <option value="4.0">4.0+ Stars</option>
+        </select>
+      </div>
+    </aside>
+
+    <section>
+      <div class="toolbar">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchInput" placeholder="Search by conference name, venue, or keyword..." />
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm mobile-filter-btn" id="toggleFilterBtn">Filters</button>
+        <select id="sortSelect" style="padding: 9px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); font-size: 0.875rem;">
+          <option value="upcoming">Sort: Earliest Upcoming</option>
+          <option value="rating">Sort: Highest Rated</option>
+          <option value="alpha">Sort: Alphabetical (A-Z)</option>
+          <option value="recent">Sort: Recently Added</option>
+        </select>
+      </div>
+
+      <div style="font-size: 0.85rem; color: var(--secondary-text); margin-bottom: 16px;" id="resultsCount"></div>
+      <div class="cards-grid" id="exploreGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <span>&copy; 2026 MUNAtlas. Demonstration release.</span>
+      <a href="index.html" style="color: var(--un-blue);">Back to Home</a>
+    </div>
+  </footer>
+
+  <script>
+    const muns = JSON.parse(localStorage.getItem('munatlas_muns') || '[]');
+    const today = new Date().toISOString().slice(0, 10);
+
+    const els = {
+      search: document.getElementById('searchInput'),
+      city: document.getElementById('filterCity'),
+      month: document.getElementById('filterMonth'),
+      time: document.getElementById('filterTime'),
+      reg: document.getElementById('filterReg'),
+      type: document.getElementById('filterType'),
+      rating: document.getElementById('filterRating'),
+      sort: document.getElementById('sortSelect'),
+      grid: document.getElementById('exploreGrid'),
+      count: document.getElementById('resultsCount')
+    };
+
+    // Read URL params from Homepage
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('city')) els.city.value = params.get('city');
+    if (params.get('q')) els.search.value = params.get('q');
+    if (params.get('month')) els.month.value = params.get('month');
+    if (params.get('status') === 'upcoming') els.time.value = 'upcoming';
+
+    function badgeClass(status) {
+      if (status === 'Open') return 'badge-open';
+      if (status === 'Coming Soon') return 'badge-soon';
+      return 'badge-closed';
+    }
+
+    function applyFilters() {
+      const q = els.search.value.trim().toLowerCase();
+      const city = els.city.value;
+      const month = els.month.value;
+      const time = els.time.value;
+      const reg = els.reg.value;
+      const type = els.type.value;
+      const minRating = parseFloat(els.rating.value) || 0;
+
+      let filtered = muns.filter(m => {
+        if (city && m.city !== city) return false;
+        if (month && !m.startDate.startsWith(month)) return false;
+        if (time === 'upcoming' && m.endDate < today) return false;
+        if (time === 'past' && m.endDate >= today) return false;
+        if (reg && m.regStatus !== reg) return false;
+        if (type && m.type !== type) return false;
+        if (m.rating < minRating) return false;
+        if (q) {
+          const hay = `${m.name} ${m.city} ${m.venue} ${m.shortDesc} ${m.type}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const sortVal = els.sort.value;
+      if (sortVal === 'upcoming') filtered.sort((a, b) => a.startDate.localeCompare(b.startDate));
+      else if (sortVal === 'rating') filtered.sort((a, b) => b.rating - a.rating);
+      else if (sortVal === 'alpha') filtered.sort((a, b) => a.name.localeCompare(b.name));
+      else if (sortVal === 'recent') filtered.reverse();
+
+      els.count.textContent = `Showing ${filtered.length} conference${filtered.length === 1 ? '' : 's'}`;
+
+      if (filtered.length === 0) {
+        els.grid.innerHTML = `
+          <div class="empty-state">
+            <h3>No conferences match your filters</h3>
+            <p>Try adjusting your search keywords or resetting the active filters.</p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="resetAll()">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      els.grid.innerHTML = filtered.map(m => `
+        <article class="mun-card">
+          <div>
+            <div class="mun-card-top">
+              <div class="mun-logo">${m.logoText || 'MUN'}</div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+                ${m.verified ? '<span class="badge badge-verified">Verified</span>' : '<span class="badge badge-closed">Unverified</span>'}
+                <span class="badge ${badgeClass(m.regStatus)}">${m.regStatus}</span>
+              </div>
+            </div>
+            <h3>${m.name}</h3>
+            <div class="mun-meta">
+              <span>${m.city} • ${m.venue}</span>
+              <span>${m.startDate} to ${m.endDate} • ${m.type}</span>
+            </div>
+            <p class="mun-desc">${m.shortDesc}</p>
+            <div class="mun-links">
+              <a href="${m.website}" target="_blank" rel="noopener noreferrer">Official Website &#8599;</a>
+              <a href="${m.instagram}" target="_blank" rel="noopener noreferrer">Instagram &#8599;</a>
+            </div>
+          </div>
+          <div class="mun-card-footer">
+            <span style="font-weight:600; font-size:0.85rem; color:var(--deep-navy);">&#9733; ${m.rating.toFixed(1)} (${m.reviewCount} reviews)</span>
+            <a href="mun-details.html?id=${encodeURIComponent(m.id)}" class="btn btn-primary btn-sm">View Details</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function resetAll() {
+      els.search.value = '';
+      els.city.value = '';
+      els.month.value = '';
+      els.time.value = '';
+      els.reg.value = '';
+      els.type.value = '';
+      els.rating.value = '0';
+      applyFilters();
+    }
+
+    [els.search, els.city, els.month, els.time, els.reg, els.type, els.rating, els.sort].forEach(el => {
+      el.addEventListener('input', applyFilters);
+      el.addEventListener('change', applyFilters);
+    });
+    document.getElementById('resetFiltersBtn').addEventListener('click', resetAll);
+    document.getElementById('toggleFilterBtn').addEventListener('click', () => {
+      document.getElementById('filterPanel').classList.toggle('open');
+    });
+    document.getElementById('hamburgerBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    });
+
+    applyFilters();
+  </script>
+</body>
+</html>

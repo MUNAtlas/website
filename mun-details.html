@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conference Details — MUNAtlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --un-blue: #009EDB; --un-blue-hover: #0087BD; --deep-navy: #003366;
+      --white: #FFFFFF; --pale-blue: #F2F8FC; --soft-grey: #F1F3F5;
+      --border-subtle: #E4E7EC; --dark-text: #202B38; --secondary-text: #667085;
+      --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px;
+      --shadow-sm: 0 2px 8px rgba(16, 24, 40, 0.06);
+      --transition: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; color: var(--dark-text); background: var(--white); line-height: 1.6; overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; color: var(--deep-navy); letter-spacing: -0.02em; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    .navbar { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-subtle); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--deep-navy); }
+    .brand-icon { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, var(--deep-navy), var(--un-blue)); display: grid; place-items: center; color: var(--white); }
+    .nav-links { display: flex; align-items: center; gap: 6px; list-style: none; }
+    .nav-links a { padding: 8px 13px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 500; color: var(--secondary-text); }
+    .nav-links a:hover, .nav-links a.active { color: var(--deep-navy); background: var(--pale-blue); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: var(--transition); }
+    .btn-primary { background: var(--un-blue); color: var(--white); }
+    .btn-primary:hover { background: var(--un-blue-hover); }
+    .btn-secondary { background: var(--white); color: var(--deep-navy); border-color: var(--border-subtle); }
+    .btn-secondary:hover { background: var(--soft-grey); }
+    .btn-sm { padding: 7px 12px; font-size: 0.825rem; }
+    .hamburger { display: none; background: none; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 8px; cursor: pointer; }
+    .mobile-menu { display: none; flex-direction: column; padding: 12px 24px 20px; border-top: 1px solid var(--border-subtle); background: var(--white); gap: 4px; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { padding: 11px 12px; border-radius: var(--radius-sm); font-weight: 500; }
+
+    .editorial-header {
+      background: var(--pale-blue);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 40px 0;
+    }
+    .breadcrumb { font-size: 0.85rem; color: var(--secondary-text); margin-bottom: 18px; }
+    .breadcrumb a:hover { color: var(--un-blue); }
+    .header-card {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    }
+    .header-left { display: flex; gap: 18px; align-items: center; }
+    .mun-logo-lg {
+      width: 68px; height: 68px; border-radius: var(--radius-lg); background: var(--white);
+      border: 1px solid #D9ECF7; display: grid; place-items: center; font-family: 'Manrope', sans-serif;
+      font-weight: 800; font-size: 1.25rem; color: var(--deep-navy); box-shadow: var(--shadow-sm);
+    }
+    .badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+    .badge-open { background: #ECFDF3; color: #027A48; }
+    .badge-soon { background: #FFFAEB; color: #B54708; }
+    .badge-closed { background: var(--soft-grey); color: var(--secondary-text); }
+
+    .details-grid {
+      display: grid; grid-template-columns: 1.6fr 1fr; gap: 32px; padding: 40px 0 72px;
+    }
+    .card {
+      background: var(--white); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
+      padding: 24px; margin-bottom: 24px;
+    }
+    .card h2 { font-size: 1.25rem; margin-bottom: 14px; }
+    .info-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border-subtle); font-size: 0.9rem; }
+    .info-row:last-child { border-bottom: none; }
+    .info-label { color: var(--secondary-text); }
+    .info-val { font-weight: 600; color: var(--deep-navy); text-align: right; }
+
+    .review-item { padding: 16px 0; border-bottom: 1px solid var(--border-subtle); }
+    .review-item:last-child { border-bottom: none; }
+
+    .footer { background: var(--white); border-top: 1px solid var(--border-subtle); padding: 32px 0; color: var(--secondary-text); font-size: 0.875rem; }
+
+    @media (max-width: 860px) {
+      .details-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: inline-flex; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg></span>
+        MUNAtlas
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explore.html" class="active">Explore MUNs</a></li>
+        <li><a href="tea-vlog.html">Tea Vlog</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="add-mun.html">Add an MUN</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="explore.html" class="active">Explore MUNs</a>
+      <a href="tea-vlog.html">Tea Vlog</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="add-mun.html">Add an MUN</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <header class="editorial-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <a href="explore.html">Explore MUNs</a> / <span id="crumbName">Conference</span></div>
+      <div class="header-card" id="headerCard"></div>
+    </div>
+  </header>
+
+  <main class="container details-grid">
+    <div>
+      <div class="card">
+        <h2>About this Conference</h2>
+        <p id="munDesc" style="color: var(--secondary-text);"></p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h2 style="margin-bottom:0;">Delegate Reviews</h2>
+          <a href="reviews.html" class="btn btn-secondary btn-sm">Write a Review</a>
+        </div>
+        <div id="reviewsList"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h2 style="margin-bottom:0;">Related Tea Vlog Discussions</h2>
+          <a href="tea-vlog.html" class="btn btn-secondary btn-sm">View Tea Vlog</a>
+        </div>
+        <div id="relatedTea"></div>
+      </div>
+    </div>
+
+    <aside>
+      <div class="card">
+        <h2>Conference Snapshot</h2>
+        <div id="snapshotRows"></div>
+        <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px;" id="actionLinks"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <span>&copy; 2026 MUNAtlas. Demonstration data.</span>
+      <a href="contact.html" style="color: var(--un-blue);">Report incorrect listing</a>
+    </div>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    const muns = JSON.parse(localStorage.getItem('munatlas_muns') || '[]');
+    const mun = muns.find(m => m.id === id) || muns[0];
+
+    if (!mun) {
+      document.body.innerHTML = '<div class="container" style="padding:80px 24px; text-align:center;"><h1>Conference not found</h1><p style="margin:12px 0;"><a href="explore.html" style="color:var(--un-blue);">Return to Explore MUNs</a></p></div>';
+    } else {
+      document.title = `${mun.name} — MUNAtlas`;
+      document.getElementById('crumbName').textContent = mun.name;
+      const badgeCls = mun.regStatus === 'Open' ? 'badge-open' : mun.regStatus === 'Coming Soon' ? 'badge-soon' : 'badge-closed';
+
+      document.getElementById('headerCard').innerHTML = `
+        <div class="header-left">
+          <div class="mun-logo-lg">${mun.logoText || 'MUN'}</div>
+          <div>
+            <div style="display:flex; gap:8px; align-items:center; margin-bottom:6px; flex-wrap:wrap;">
+              <span class="badge ${badgeCls}">Registration: ${mun.regStatus}</span>
+              <span style="font-size:0.82rem; color:var(--secondary-text);">${mun.verified ? 'Verified Listing' : 'Unverified (Demo)'}</span>
+            </div>
+            <h1>${mun.name}</h1>
+            <p style="color:var(--secondary-text); font-size:0.95rem;">${mun.city} • ${mun.venue}</p>
+          </div>
+        </div>
+        <div>
+          <a href="${mun.website}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visit Official Website &#8599;</a>
+        </div>
+      `;
+
+      document.getElementById('munDesc').textContent = mun.shortDesc;
+
+      document.getElementById('snapshotRows').innerHTML = `
+        <div class="info-row"><span class="info-label">City</span><span class="info-val">${mun.city}</span></div>
+        <div class="info-row"><span class="info-label">Venue</span><span class="info-val">${mun.venue}</span></div>
+        <div class="info-row"><span class="info-label">Dates</span><span class="info-val">${mun.startDate} to ${mun.endDate}</span></div>
+        <div class="info-row"><span class="info-label">Type</span><span class="info-val">${mun.type}</span></div>
+        <div class="info-row"><span class="info-label">Average Rating</span><span class="info-val">&#9733; ${mun.rating.toFixed(1)} (${mun.reviewCount})</span></div>
+        <div class="info-row"><span class="info-label">Contact</span><span class="info-val">${mun.email || 'Not provided'}</span></div>
+      `;
+
+      document.getElementById('actionLinks').innerHTML = `
+        <a href="${mun.website}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visit Official Website &#8599;</a>
+        <a href="${mun.instagram}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Official Instagram &#8599;</a>
+      `;
+
+      const reviews = JSON.parse(localStorage.getItem('munatlas_reviews') || '[]').filter(r => r.munId === mun.id);
+      const revEl = document.getElementById('reviewsList');
+      if (reviews.length === 0) {
+        revEl.innerHTML = '<p style="color:var(--secondary-text); font-size:0.9rem;">No user-submitted reviews yet for this demonstration conference. Be the first on the Reviews page.</p>';
+      } else {
+        revEl.innerHTML = reviews.map(r => `
+          <div class="review-item">
+            <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:4px;">
+              <strong>${r.author}</strong>
+              <span style="color:#F59E0B; font-weight:600;">&#9733; ${r.overall.toFixed(1)}</span>
+            </div>
+            <p style="font-size:0.9rem; color:var(--secondary-text);">${r.comment}</p>
+          </div>
+        `).join('');
+      }
+
+      const posts = JSON.parse(localStorage.getItem('munatlas_posts') || '[]').filter(p => p.munId === mun.id);
+      const teaEl = document.getElementById('relatedTea');
+      if (posts.length === 0) {
+        teaEl.innerHTML = '<p style="color:var(--secondary-text); font-size:0.9rem;">No related Tea Vlog threads yet.</p>';
+      } else {
+        teaEl.innerHTML = posts.map(p => `
+          <div class="review-item">
+            <a href="discussion.html?id=${encodeURIComponent(p.id)}" style="font-weight:600; color:var(--deep-navy);">${p.title}</a>
+            <div style="font-size:0.8rem; color:var(--secondary-text); margin-top:4px;">@${p.author} • ${p.category} • &#9650; ${p.upvotes - p.downvotes}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    document.getElementById('hamburgerBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

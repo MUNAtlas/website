@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reviews &amp; Ratings — MUNAtlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --un-blue: #009EDB; --deep-navy: #003366; --white: #FFFFFF; --pale-blue: #F2F8FC;
+      --soft-grey: #F1F3F5; --border-subtle: #E4E7EC; --dark-text: #202B38; --secondary-text: #667085;
+      --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; color: var(--dark-text); background: var(--white); line-height: 1.6; overflow-x: hidden; }
+    h1, h2, h3 { font-family: 'Manrope', sans-serif; color: var(--deep-navy); }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    .navbar { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-subtle); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--deep-navy); }
+    .brand-icon { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, var(--deep-navy), var(--un-blue)); display: grid; place-items: center; color: var(--white); }
+    .nav-links { display: flex; align-items: center; gap: 6px; list-style: none; }
+    .nav-links a { padding: 8px 13px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 500; color: var(--secondary-text); }
+    .nav-links a.active { color: var(--un-blue); background: var(--pale-blue); font-weight: 600; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+    .btn-primary { background: var(--un-blue); color: var(--white); }
+    .hamburger { display: none; background: none; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 8px; cursor: pointer; }
+    .mobile-menu { display: none; flex-direction: column; padding: 12px 24px 20px; border-top: 1px solid var(--border-subtle); background: var(--white); gap: 4px; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { padding: 11px 12px; border-radius: var(--radius-sm); font-weight: 500; }
+
+    .page-header { background: var(--pale-blue); border-bottom: 1px solid var(--border-subtle); padding: 36px 0; }
+    .layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; padding: 36px 0 72px; align-items: start; }
+    .card { background: var(--white); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 24px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; color: var(--deep-navy); }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); font-size: 0.9rem; }
+    .star-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: 0.88rem; }
+    .stars { display: inline-flex; gap: 4px; cursor: pointer; font-size: 1.2rem; color: #D0D5DD; }
+    .stars span.active { color: #F59E0B; }
+    .review-card { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px; margin-bottom: 14px; }
+
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .nav-links { display: none; } .hamburger { display: inline-flex; } }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg></span>
+        MUNAtlas
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explore.html">Explore MUNs</a></li>
+        <li><a href="tea-vlog.html">Tea Vlog</a></li>
+        <li><a href="reviews.html" class="active">Reviews</a></li>
+        <li><a href="add-mun.html">Add an MUN</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore MUNs</a>
+      <a href="tea-vlog.html">Tea Vlog</a>
+      <a href="reviews.html" class="active">Reviews</a>
+      <a href="add-mun.html">Add an MUN</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <h1>Conference Reviews &amp; Ratings</h1>
+      <p style="color: var(--secondary-text);">Share honest, constructive delegate feedback across five key categories (Demonstration Mode).</p>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="card">
+      <h2 style="margin-bottom: 16px;">Write a Review</h2>
+      <form id="reviewForm">
+        <div class="form-group">
+          <label for="revMun">Select Conference *</label>
+          <select id="revMun" required></select>
+        </div>
+        <div class="form-group">
+          <label for="revAuthor">Your Name / Handle *</label>
+          <input type="text" id="revAuthor" required placeholder="e.g. Riya S." />
+        </div>
+        <div class="form-group">
+          <label>Category Ratings (1–5 Stars)</label>
+          <div id="ratingInputs"></div>
+        </div>
+        <div class="form-group">
+          <label for="revComment">Written Review *</label>
+          <textarea id="revComment" rows="4" required placeholder="How was the debate quality, EB, and logistics?"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Submit Review</button>
+      </form>
+    </section>
+
+    <section>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
+        <h2 id="revSummary">All Reviews</h2>
+        <select id="revSort" style="padding:8px 12px; border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-size:0.875rem;">
+          <option value="newest">Sort: Newest</option>
+          <option value="highest">Sort: Highest Rated</option>
+          <option value="lowest">Sort: Lowest Rated</option>
+        </select>
+      </div>
+      <div id="reviewsContainer"></div>
+    </section>
+  </main>
+
+  <script>
+    const muns = JSON.parse(localStorage.getItem('munatlas_muns') || '[]');
+    const categories = [
+      { key: 'overall', label: 'Overall Experience' },
+      { key: 'org', label: 'Organisation' },
+      { key: 'eb', label: 'Executive Board' },
+      { key: 'logistics', label: 'Logistics' },
+      { key: 'debate', label: 'Debate Experience' }
+    ];
+    const scores = { overall: 5, org: 5, eb: 5, logistics: 5, debate: 5 };
+
+    document.getElementById('revMun').innerHTML = muns.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
+
+    function renderStarInputs() {
+      document.getElementById('ratingInputs').innerHTML = categories.map(c => `
+        <div class="star-row">
+          <span>${c.label}</span>
+          <div class="stars" data-key="${c.key}">
+            ${[1,2,3,4,5].map(n => `<span class="${n <= scores[c.key] ? 'active' : ''}" onclick="setStar('${c.key}', ${n})">&#9733;</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.setStar = function(key, val) {
+      scores[key] = val;
+      renderStarInputs();
+    };
+
+    function getReviews() {
+      return JSON.parse(localStorage.getItem('munatlas_reviews') || '[]');
+    }
+
+    function renderReviews() {
+      let revs = getReviews();
+      const sort = document.getElementById('revSort').value;
+      if (sort === 'newest') revs.sort((a, b) => b.date.localeCompare(a.date));
+      else if (sort === 'highest') revs.sort((a, b) => b.overall - a.overall);
+      else if (sort === 'lowest') revs.sort((a, b) => a.overall - b.overall);
+
+      document.getElementById('revSummary').textContent = `All Reviews (${revs.length})`;
+      const container = document.getElementById('reviewsContainer');
+      if (revs.length === 0) {
+        container.innerHTML = '<div class="card" style="text-align:center; color:var(--secondary-text);">No reviews submitted yet. Use the form to add a demonstration review!</div>';
+        return;
+      }
+
+      container.innerHTML = revs.map(r => {
+        const mun = muns.find(m => m.id === r.munId);
+        return `
+          <article class="review-card">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+              <strong>${mun ? mun.name : 'Conference'}</strong>
+              <span style="color:#F59E0B; font-weight:700;">&#9733; ${r.overall.toFixed(1)}</span>
+            </div>
+            <div style="font-size:0.8rem; color:var(--secondary-text); margin-bottom:8px;">By ${r.author} • ${r.date}</div>
+            <p style="font-size:0.9rem; margin-bottom:10px;">${r.comment}</p>
+            <div style="font-size:0.78rem; color:var(--secondary-text); display:flex; gap:12px; flex-wrap:wrap;">
+              <span>Org: ${r.org}/5</span>
+              <span>EB: ${r.eb}/5</span>
+              <span>Logistics: ${r.logistics}/5</span>
+              <span>Debate: ${r.debate}/5</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('reviewForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const revs = getReviews();
+      revs.unshift({
+        id: 'rev-' + Date.now(),
+        munId: document.getElementById('revMun').value,
+        author: document.getElementById('revAuthor').value.trim(),
+        date: new Date().toISOString().slice(0, 10),
+        comment: document.getElementById('revComment').value.trim(),
+        ...scores
+      });
+      localStorage.setItem('munatlas_reviews', JSON.stringify(revs));
+      e.target.reset();
+      renderReviews();
+    });
+
+    document.getElementById('revSort').addEventListener('change', renderReviews);
+    document.getElementById('hamburgerBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    });
+
+    renderStarInputs();
+    renderReviews();
+  </script>
+</body>
+</html>
