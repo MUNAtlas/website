@@ -132,24 +132,49 @@
     .mobile-menu a { padding: 10px 12px; border-radius: var(--radius-sm); font-weight: 500; color: #D8D2C5; }
     .mobile-menu a.active { background: rgba(245, 240, 230, 0.12); color: var(--antique-gold); font-weight: 600; }
 
-    /* Stickers */
-    .sticker {
-      display: inline-flex; align-items: center; justify-content: center;
-      background: var(--soft-cream); border: 1.5px solid var(--muted-beige);
-      box-shadow: 2px 3px 0 rgba(20, 36, 58, 0.12);
-      border-radius: 10px; padding: 10px;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    /* WhatsApp Die-Cut Stickers */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, -6deg)); }
+      50% { transform: translateY(-6px) rotate(calc(var(--rot, -6deg) + 3deg)); }
+    }
+    .wa-sticker {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: #FFFFFF;
+      border: 4px solid #FFFFFF;
+      border-radius: 22px;
+      padding: 8px 12px;
+      box-shadow: 0 6px 18px rgba(11, 23, 40, 0.22), 0 2px 6px rgba(11, 23, 40, 0.14);
+      transform: rotate(var(--rot, -8deg));
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
       user-select: none;
+      cursor: default;
+      z-index: 3;
     }
-    .sticker:hover {
-      transform: rotate(0deg) scale(1.06) !important;
-      box-shadow: 3px 5px 0 rgba(20, 36, 58, 0.18);
+    .wa-sticker.float { animation: floatSlow 4.2s ease-in-out infinite; }
+    .wa-sticker:hover {
+      transform: rotate(0deg) scale(1.16) translateY(-4px) !important;
+      box-shadow: 0 12px 26px rgba(11, 23, 40, 0.28);
+      animation-play-state: paused;
     }
-    .sticker-stamp {
-      border: 2px dashed var(--antique-gold);
-      border-radius: 50%;
-      background: var(--warm-cream);
-      padding: 12px;
+    .wa-pill {
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      padding: 9px 16px;
+      border-radius: 999px;
+      color: #FFFFFF;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 6px 18px rgba(11, 23, 40, 0.22);
+    }
+    .wa-scatter {
+      position: relative;
+    }
+    .wa-abs {
+      position: absolute;
+    }
+    @media (max-width: 900px) {
+      .wa-abs { display: none; }
     }
 
     /* Hero */
@@ -376,6 +401,12 @@
   </nav>
 
   <header class="hero">
+    <!-- Scattered Background Stickers -->
+    <div class="wa-sticker wa-pill wa-abs float" style="top: 24px; left: 28px; --rot: -14deg; background: #FF9500;">DECORUM!</div>
+    <div class="wa-sticker wa-abs" style="bottom: 22px; left: 36px; --rot: 11deg; background: #FF2D55;">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="#FFCC00" stroke="#14243A" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    </div>
+    <div class="wa-sticker wa-pill wa-abs" style="top: 28px; right: 32px; --rot: 12deg; background: #00C7BE;">MOTION TO CAUCUS!</div>
     <div class="container hero-grid">
       <div>
         <div class="hero-eyebrow">
@@ -412,9 +443,14 @@
               <strong class="serif" style="font-size: 1.15rem; color: var(--deep-navy);">Diplomatic Dispatch</strong>
               <div style="font-size: 0.78rem; color: var(--muted-blue);">Ahmedabad Circuit • Demo</div>
             </div>
-            <!-- Passport Stamp Sticker -->
-            <div class="sticker sticker-stamp" style="transform: rotate(8deg);" title="Diplomatic Stamp">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+            <!-- Cartoon Globe Sticker -->
+            <div class="wa-sticker float" style="--rot: 8deg; background: #E0F2FE;" title="Global MUNs">
+              <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="14" fill="#38BDF8" stroke="#14243A" stroke-width="2.5"/>
+                <path d="M12 10c2 2 1 5 4 6s5-1 7 2-2 6-5 7-6-2-7-5 0-8 1-10z" fill="#4ADE80" stroke="#14243A" stroke-width="1.8"/>
+                <circle cx="14" cy="15" r="1.3" fill="#14243A"/><circle cx="21" cy="15" r="1.3" fill="#14243A"/>
+                <path d="M15 20c1.5 1.5 4.5 1.5 6 0" stroke="#14243A" stroke-width="2" stroke-linecap="round"/>
+              </svg>
             </div>
           </div>
           <div class="dossier-stats">
@@ -433,19 +469,19 @@
           </div>
         </div>
 
-        <!-- MUN-Themed Stationery Stickers -->
-        <div class="sticker-cluster">
-          <div class="sticker" style="transform: rotate(-6deg);" title="Gavel">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="1.8"><path d="m14 13-7.5 7.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg>
+        <!-- MUN-Themed WhatsApp Sticker Pack -->
+        <div class="sticker-cluster" style="flex-wrap: wrap; gap: 10px; margin-top: 18px;">
+          <div class="wa-sticker wa-pill" style="--rot: -10deg; background: #FF3B30;" title="Objection!">OBJECTION!</div>
+          <div class="wa-sticker float" style="--rot: 8deg; background: #FFCC00;" title="Gavel">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="2.2"><path d="m14 13-7.5 7.5c-.83.83-2.17.83-3 0a2.12 2.12 0 0 1 0-3L11 10" fill="#FF9500"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg>
           </div>
-          <div class="sticker" style="transform: rotate(4deg);" title="Laurel Wreath & Globe">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C5A46D" stroke-width="1.8"><circle cx="12" cy="12" r="6"/><path d="M5 19c-2-3-2-9 0-12"/><path d="M19 19c2-3 2-9 0-12"/></svg>
+          <div class="wa-sticker wa-pill" style="--rot: -5deg; background: #007AFF;" title="Point of Information">POINT OF INFO!</div>
+          <div class="wa-sticker" style="--rot: 11deg; background: #AF52DE;" title="Peace Dove">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#14243A" stroke-width="2"><path d="M12 3c2 3 6 4 8 3-1 3-3 5-6 6 2 2 3 5 1 8-3-2-5-2-8 0-1-3 0-6 2-8-3-1-5-3-6-6 2 1 6 0 9-3z"/></svg>
           </div>
-          <div class="sticker" style="transform: rotate(-4deg);" title="Diplomatic Document">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-          </div>
-          <div class="sticker" style="transform: rotate(7deg);" title="Debate Placard">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="1.8"><rect x="3" y="5" width="18" height="12" rx="2"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+          <div class="wa-sticker wa-pill" style="--rot: -7deg; background: #34C759;" title="Yield!">YIELD!</div>
+          <div class="wa-sticker float" style="--rot: 6deg; background: #FF9500;" title="Megaphone">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="#FFCC00" stroke="#14243A" stroke-width="2"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" fill="none"/></svg>
           </div>
         </div>
       </div>
@@ -533,8 +569,8 @@
     <div class="container">
       <div class="section-header">
         <div style="display:flex; align-items:center; gap:14px;">
-          <div class="sticker" style="transform: rotate(-5deg);" title="Tea Vlog">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="1.8"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          <div class="wa-sticker float" style="--rot: -8deg; background: #FCE7F3;" title="Tea Vlog">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#EC4899" stroke="#14243A" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1" fill="none"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
           </div>
           <div>
             <h2>Latest Tea Vlog Discussions</h2>
