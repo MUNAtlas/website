@@ -6,44 +6,44 @@
   <title>Reviews &amp; Ratings — MUNAtlas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --un-blue: #009EDB; --deep-navy: #003366; --white: #FFFFFF; --pale-blue: #F2F8FC;
-      --soft-grey: #F1F3F5; --border-subtle: #E4E7EC; --dark-text: #202B38; --secondary-text: #667085;
-      --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px;
+      --deep-navy: #14243A; --dark-navy: #0B1728; --warm-cream: #F5F0E6; --soft-cream: #FAF8F2;
+      --muted-beige: #E8DFCF; --antique-gold: #C5A46D; --muted-blue: #71869B; --dark-text: #202B38; --white: #FFFFFF;
+      --radius-sm: 4px; --radius-md: 8px; --shadow-paper: 0 4px 18px rgba(11, 23, 40, 0.06);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', sans-serif; color: var(--dark-text); background: var(--white); line-height: 1.6; overflow-x: hidden; }
-    h1, h2, h3 { font-family: 'Manrope', sans-serif; color: var(--deep-navy); }
+    body { font-family: 'Inter', sans-serif; color: var(--dark-text); background: var(--warm-cream); line-height: 1.6; overflow-x: hidden; }
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; color: var(--dark-navy); }
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font-family: inherit; }
     .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
-    .navbar { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-subtle); }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--deep-navy); }
-    .brand-icon { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, var(--deep-navy), var(--un-blue)); display: grid; place-items: center; color: var(--white); }
-    .nav-links { display: flex; align-items: center; gap: 6px; list-style: none; }
-    .nav-links a { padding: 8px 13px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 500; color: var(--secondary-text); }
-    .nav-links a.active { color: var(--un-blue); background: var(--pale-blue); font-weight: 600; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
-    .btn-primary { background: var(--un-blue); color: var(--white); }
-    .hamburger { display: none; background: none; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 8px; cursor: pointer; }
-    .mobile-menu { display: none; flex-direction: column; padding: 12px 24px 20px; border-top: 1px solid var(--border-subtle); background: var(--white); gap: 4px; }
+    .navbar { position: sticky; top: 0; z-index: 100; background: var(--deep-navy); color: var(--warm-cream); border-bottom: 2px solid var(--antique-gold); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-family: 'Playfair Display', serif; font-weight: 800; font-size: 1.4rem; color: var(--warm-cream); }
+    .brand-icon { width: 36px; height: 36px; border-radius: 6px; background: var(--warm-cream); color: var(--deep-navy); display: grid; place-items: center; border: 1px solid var(--antique-gold); }
+    .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+    .nav-links a { padding: 8px 13px; border-radius: var(--radius-sm); font-size: 0.88rem; font-weight: 500; color: #D8D2C5; }
+    .nav-links a.active { color: var(--antique-gold); background: rgba(245, 240, 230, 0.12); font-weight: 600; }
+    .btn-primary { background: var(--deep-navy); color: var(--warm-cream); padding: 11px 18px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; cursor: pointer; border: none; }
+    .hamburger { display: none; background: none; border: 1px solid rgba(245, 240, 230, 0.3); border-radius: var(--radius-sm); padding: 7px; cursor: pointer; color: var(--warm-cream); }
+    .mobile-menu { display: none; flex-direction: column; padding: 12px 24px 20px; border-top: 1px solid rgba(245, 240, 230, 0.15); background: var(--deep-navy); gap: 4px; }
     .mobile-menu.open { display: flex; }
-    .mobile-menu a { padding: 11px 12px; border-radius: var(--radius-sm); font-weight: 500; }
+    .mobile-menu a { padding: 10px 12px; border-radius: var(--radius-sm); font-weight: 500; color: #D8D2C5; }
+    .mobile-menu a.active { color: var(--antique-gold); }
 
-    .page-header { background: var(--pale-blue); border-bottom: 1px solid var(--border-subtle); padding: 36px 0; }
+    .page-header { background: var(--soft-cream); border-bottom: 1px solid var(--muted-beige); padding: 36px 0; }
     .layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; padding: 36px 0 72px; align-items: start; }
-    .card { background: var(--white); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 24px; }
+    .card { background: var(--soft-cream); border: 1px solid var(--muted-beige); border-radius: var(--radius-md); padding: 24px; box-shadow: var(--shadow-paper); }
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; color: var(--deep-navy); }
-    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); font-size: 0.9rem; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--muted-beige); border-radius: var(--radius-sm); font-size: 0.9rem; background: var(--white); }
     .star-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: 0.88rem; }
-    .stars { display: inline-flex; gap: 4px; cursor: pointer; font-size: 1.2rem; color: #D0D5DD; }
-    .stars span.active { color: #F59E0B; }
-    .review-card { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px; margin-bottom: 14px; }
+    .stars { display: inline-flex; gap: 4px; cursor: pointer; font-size: 1.25rem; color: var(--muted-beige); }
+    .stars span.active { color: var(--antique-gold); }
+    .review-card { background: var(--soft-cream); border: 1px solid var(--muted-beige); border-radius: var(--radius-md); padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow-paper); }
 
     @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
     @media (max-width: 768px) { .nav-links { display: none; } .hamburger { display: inline-flex; } }
@@ -53,7 +53,7 @@
   <nav class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
-        <span class="brand-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg></span>
+        <span class="brand-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg></span>
         MUNAtlas
       </a>
       <ul class="nav-links">
@@ -81,7 +81,7 @@
   <header class="page-header">
     <div class="container">
       <h1>Conference Reviews &amp; Ratings</h1>
-      <p style="color: var(--secondary-text);">Share honest, constructive delegate feedback across five key categories (Demonstration Mode).</p>
+      <p style="color: var(--muted-blue);">Share honest, constructive delegate feedback across five key categories (Demonstration Mode).</p>
     </div>
   </header>
 
@@ -105,14 +105,14 @@
           <label for="revComment">Written Review *</label>
           <textarea id="revComment" rows="4" required placeholder="How was the debate quality, EB, and logistics?"></textarea>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Submit Review</button>
+        <button type="submit" class="btn-primary" style="width:100%;">Submit Review</button>
       </form>
     </section>
 
     <section>
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
         <h2 id="revSummary">All Reviews</h2>
-        <select id="revSort" style="padding:8px 12px; border:1px solid var(--border-subtle); border-radius:var(--radius-sm); font-size:0.875rem;">
+        <select id="revSort" style="padding:8px 12px; border:1px solid var(--muted-beige); border-radius:var(--radius-sm); font-size:0.875rem; background:var(--white);">
           <option value="newest">Sort: Newest</option>
           <option value="highest">Sort: Highest Rated</option>
           <option value="lowest">Sort: Lowest Rated</option>
@@ -145,15 +145,8 @@
         </div>
       `).join('');
     }
-
-    window.setStar = function(key, val) {
-      scores[key] = val;
-      renderStarInputs();
-    };
-
-    function getReviews() {
-      return JSON.parse(localStorage.getItem('munatlas_reviews') || '[]');
-    }
+    window.setStar = function(key, val) { scores[key] = val; renderStarInputs(); };
+    function getReviews() { return JSON.parse(localStorage.getItem('munatlas_reviews') || '[]'); }
 
     function renderReviews() {
       let revs = getReviews();
@@ -165,7 +158,7 @@
       document.getElementById('revSummary').textContent = `All Reviews (${revs.length})`;
       const container = document.getElementById('reviewsContainer');
       if (revs.length === 0) {
-        container.innerHTML = '<div class="card" style="text-align:center; color:var(--secondary-text);">No reviews submitted yet. Use the form to add a demonstration review!</div>';
+        container.innerHTML = '<div class="card" style="text-align:center; color:var(--muted-blue);">No reviews submitted yet. Use the form to add a demonstration review!</div>';
         return;
       }
 
@@ -175,15 +168,12 @@
           <article class="review-card">
             <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
               <strong>${mun ? mun.name : 'Conference'}</strong>
-              <span style="color:#F59E0B; font-weight:700;">&#9733; ${r.overall.toFixed(1)}</span>
+              <span style="color:#B06000; font-weight:700;">&#9733; ${r.overall.toFixed(1)}</span>
             </div>
-            <div style="font-size:0.8rem; color:var(--secondary-text); margin-bottom:8px;">By ${r.author} • ${r.date}</div>
+            <div style="font-size:0.8rem; color:var(--muted-blue); margin-bottom:8px;">By ${r.author} • ${r.date}</div>
             <p style="font-size:0.9rem; margin-bottom:10px;">${r.comment}</p>
-            <div style="font-size:0.78rem; color:var(--secondary-text); display:flex; gap:12px; flex-wrap:wrap;">
-              <span>Org: ${r.org}/5</span>
-              <span>EB: ${r.eb}/5</span>
-              <span>Logistics: ${r.logistics}/5</span>
-              <span>Debate: ${r.debate}/5</span>
+            <div style="font-size:0.78rem; color:var(--muted-blue); display:flex; gap:12px; flex-wrap:wrap;">
+              <span>Org: ${r.org}/5</span><span>EB: ${r.eb}/5</span><span>Logistics: ${r.logistics}/5</span><span>Debate: ${r.debate}/5</span>
             </div>
           </article>
         `;
@@ -202,17 +192,12 @@
         ...scores
       });
       localStorage.setItem('munatlas_reviews', JSON.stringify(revs));
-      e.target.reset();
-      renderReviews();
+      e.target.reset(); renderReviews();
     });
 
     document.getElementById('revSort').addEventListener('change', renderReviews);
-    document.getElementById('hamburgerBtn').addEventListener('click', () => {
-      document.getElementById('mobileMenu').classList.toggle('open');
-    });
-
-    renderStarInputs();
-    renderReviews();
+    document.getElementById('hamburgerBtn').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('open'));
+    renderStarInputs(); renderReviews();
   </script>
 </body>
 </html>

@@ -6,110 +6,102 @@
   <title>Tea Vlog — MUNAtlas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --un-blue: #009EDB; --un-blue-hover: #0087BD; --deep-navy: #003366;
-      --white: #FFFFFF; --pale-blue: #F2F8FC; --soft-grey: #F1F3F5;
-      --border-subtle: #E4E7EC; --dark-text: #202B38; --secondary-text: #667085;
-      --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px;
-      --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.05);
-      --shadow-sm: 0 2px 8px rgba(16, 24, 40, 0.06);
-      --transition: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      --deep-navy: #14243A; --dark-navy: #0B1728; --warm-cream: #F5F0E6; --soft-cream: #FAF8F2;
+      --muted-beige: #E8DFCF; --antique-gold: #C5A46D; --muted-blue: #71869B; --dark-text: #202B38; --white: #FFFFFF;
+      --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px;
+      --shadow-paper: 0 4px 18px rgba(11, 23, 40, 0.06);
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', sans-serif; color: var(--dark-text); background: #F8FAFC; line-height: 1.6; overflow-x: hidden; }
-    h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; color: var(--deep-navy); letter-spacing: -0.02em; }
+    body { font-family: 'Inter', sans-serif; color: var(--dark-text); background: var(--warm-cream); line-height: 1.6; overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', Georgia, serif; color: var(--dark-navy); }
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font-family: inherit; }
     .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 24px; }
 
     .demo-banner {
-      background: var(--pale-blue); border-bottom: 1px solid #D9ECF7; color: var(--deep-navy);
-      font-size: 0.8125rem; padding: 8px 16px; text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+      background: var(--dark-navy); color: var(--warm-cream); font-size: 0.8rem; padding: 8px 16px;
+      text-align: center; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
     }
-    .demo-badge { background: var(--un-blue); color: var(--white); font-weight: 600; font-size: 0.7rem; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; }
+    .demo-badge { background: var(--antique-gold); color: var(--dark-navy); font-weight: 700; font-size: 0.68rem; padding: 2px 8px; border-radius: 3px; text-transform: uppercase; }
 
-    .navbar { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-subtle); }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--deep-navy); }
-    .brand-icon { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, var(--deep-navy), var(--un-blue)); display: grid; place-items: center; color: var(--white); }
-    .nav-links { display: flex; align-items: center; gap: 6px; list-style: none; }
-    .nav-links a { padding: 8px 13px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 500; color: var(--secondary-text); }
-    .nav-links a:hover, .nav-links a.active { color: var(--deep-navy); background: var(--pale-blue); }
-    .nav-links a.active { color: var(--un-blue); font-weight: 600; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: var(--transition); }
-    .btn-primary { background: var(--un-blue); color: var(--white); }
-    .btn-primary:hover { background: var(--un-blue-hover); }
-    .btn-secondary { background: var(--white); color: var(--deep-navy); border-color: var(--border-subtle); }
-    .btn-secondary:hover { background: var(--soft-grey); }
-    .btn-sm { padding: 7px 12px; font-size: 0.825rem; }
-    .hamburger { display: none; background: none; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 8px; cursor: pointer; }
-    .mobile-menu { display: none; flex-direction: column; padding: 12px 24px 20px; border-top: 1px solid var(--border-subtle); background: var(--white); gap: 4px; }
+    .navbar { position: sticky; top: 0; z-index: 100; background: var(--deep-navy); color: var(--warm-cream); border-bottom: 2px solid var(--antique-gold); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-family: 'Playfair Display', serif; font-weight: 800; font-size: 1.4rem; color: var(--warm-cream); }
+    .brand-icon { width: 36px; height: 36px; border-radius: 6px; background: var(--warm-cream); color: var(--deep-navy); display: grid; place-items: center; border: 1px solid var(--antique-gold); }
+    .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+    .nav-links a { padding: 8px 13px; border-radius: var(--radius-sm); font-size: 0.88rem; font-weight: 500; color: #D8D2C5; }
+    .nav-links a.active { color: var(--antique-gold); background: rgba(245, 240, 230, 0.12); font-weight: 600; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: var(--radius-sm); font-size: 0.88rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: var(--transition); }
+    .btn-primary { background: var(--deep-navy); color: var(--warm-cream); }
+    .btn-primary:hover { background: var(--dark-navy); }
+    .btn-secondary { background: var(--soft-cream); color: var(--deep-navy); border-color: var(--deep-navy); }
+    .btn-sm { padding: 7px 13px; font-size: 0.8rem; }
+    .hamburger { display: none; background: none; border: 1px solid rgba(245, 240, 230, 0.3); border-radius: var(--radius-sm); padding: 7px; cursor: pointer; color: var(--warm-cream); }
+    .mobile-menu { display: none; flex-direction: column; padding: 12px 24px 20px; border-top: 1px solid rgba(245, 240, 230, 0.15); background: var(--deep-navy); gap: 4px; }
     .mobile-menu.open { display: flex; }
-    .mobile-menu a { padding: 11px 12px; border-radius: var(--radius-sm); font-weight: 500; }
-    .mobile-menu a.active { background: var(--pale-blue); color: var(--un-blue); font-weight: 600; }
+    .mobile-menu a { padding: 10px 12px; border-radius: var(--radius-sm); font-weight: 500; color: #D8D2C5; }
+    .mobile-menu a.active { background: rgba(245, 240, 230, 0.12); color: var(--antique-gold); }
 
-    .page-header { background: var(--white); border-bottom: 1px solid var(--border-subtle); padding: 32px 0; }
+    .sticker {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--soft-cream); border: 1.5px solid var(--muted-beige);
+      box-shadow: 2px 3px 0 rgba(20, 36, 58, 0.12); border-radius: 10px; padding: 10px;
+      transition: transform 0.25s ease;
+    }
+    .sticker:hover { transform: rotate(0deg) scale(1.06) !important; }
+
+    .page-header { background: var(--soft-cream); border-bottom: 2px solid var(--muted-beige); padding: 36px 0; }
     .header-flex { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
     .tea-layout { display: grid; grid-template-columns: 1fr 320px; gap: 28px; padding: 28px 0 72px; align-items: start; }
-    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-    .sort-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .sort-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
     .sort-tab {
-      padding: 7px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
-      background: var(--white); border: 1px solid var(--border-subtle); color: var(--secondary-text); cursor: pointer;
+      padding: 7px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      background: var(--soft-cream); border: 1px solid var(--muted-beige); color: var(--muted-blue); cursor: pointer;
     }
-    .sort-tab.active { background: var(--deep-navy); color: var(--white); border-color: var(--deep-navy); }
+    .sort-tab.active { background: var(--deep-navy); color: var(--warm-cream); border-color: var(--deep-navy); }
 
     .post-card {
-      background: var(--white); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
-      padding: 18px; margin-bottom: 14px; display: flex; gap: 16px; transition: var(--transition);
+      background: var(--soft-cream); border: 1px solid var(--muted-beige); border-radius: var(--radius-md);
+      padding: 18px; margin-bottom: 14px; display: flex; gap: 16px; box-shadow: var(--shadow-paper); transition: var(--transition);
     }
-    .post-card:hover { border-color: #B9DEF2; box-shadow: var(--shadow-sm); }
+    .post-card:hover { border-color: var(--antique-gold); }
     .vote-col {
-      display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 40px;
-      background: var(--soft-grey); border-radius: var(--radius-sm); padding: 8px 4px; height: fit-content;
+      display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 42px;
+      background: var(--warm-cream); border: 1px solid var(--muted-beige); border-radius: var(--radius-sm); padding: 8px 4px; height: fit-content;
     }
-    .vote-btn { background: none; border: none; cursor: pointer; color: var(--secondary-text); font-size: 1rem; padding: 2px 6px; border-radius: 4px; }
-    .vote-btn:hover { background: var(--white); color: var(--un-blue); }
+    .vote-btn { background: none; border: none; cursor: pointer; color: var(--muted-blue); font-size: 1rem; padding: 2px 6px; }
+    .vote-btn:hover { color: var(--deep-navy); }
     .vote-score { font-weight: 700; font-size: 0.85rem; color: var(--deep-navy); }
 
-    .flair { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; }
-    .flair-blue { background: var(--pale-blue); color: var(--un-blue); }
-    .flair-amber { background: #FEF3C7; color: #B45309; }
-    .flair-green { background: #ECFDF3; color: #027A48; }
-    .flair-purple { background: #F3E8FF; color: #7E22CE; }
+    .flair { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; margin-bottom: 8px; border: 1px solid var(--muted-beige); background: var(--white); color: var(--deep-navy); }
+    .flair-amber { background: #FEF7E0; color: #B06000; border-color: #FDE293; }
+    .flair-green { background: #E6F4EA; color: #137333; border-color: #CEEAD6; }
 
-    .post-title { font-size: 1.1rem; margin-bottom: 6px; display: block; }
-    .post-title:hover { color: var(--un-blue); }
-    .post-meta { font-size: 0.8rem; color: var(--secondary-text); margin-bottom: 8px; }
-    .post-preview { font-size: 0.9rem; color: var(--secondary-text); margin-bottom: 12px; }
-    .post-actions { display: flex; gap: 14px; font-size: 0.8rem; color: var(--secondary-text); }
-    .post-actions button, .post-actions a { background: none; border: none; color: inherit; cursor: pointer; font-weight: 500; display: inline-flex; align-items: center; gap: 4px; }
-    .post-actions button:hover, .post-actions a:hover { color: var(--un-blue); }
+    .post-title { font-size: 1.15rem; margin-bottom: 6px; display: block; }
+    .post-title:hover { color: var(--antique-gold); }
+    .post-meta { font-size: 0.8rem; color: var(--muted-blue); margin-bottom: 8px; }
+    .post-preview { font-size: 0.9rem; color: var(--dark-text); margin-bottom: 12px; }
+    .post-actions { display: flex; gap: 14px; font-size: 0.8rem; color: var(--muted-blue); }
+    .post-actions button, .post-actions a { background: none; border: none; color: inherit; cursor: pointer; font-weight: 600; }
+    .post-actions button:hover, .post-actions a:hover { color: var(--deep-navy); }
 
-    .sidebar-card { background: var(--white); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 20px; margin-bottom: 18px; }
-    .sidebar-card h3 { font-size: 1rem; margin-bottom: 12px; }
+    .sidebar-card { background: var(--soft-cream); border: 1px solid var(--muted-beige); border-radius: var(--radius-md); padding: 20px; margin-bottom: 18px; box-shadow: var(--shadow-paper); }
+    .sidebar-card h3 { font-size: 1.1rem; margin-bottom: 12px; }
     .cat-list { display: flex; flex-wrap: wrap; gap: 6px; }
-    .cat-chip { font-size: 0.78rem; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border-subtle); background: var(--white); cursor: pointer; }
-    .cat-chip.active { background: var(--un-blue); color: var(--white); border-color: var(--un-blue); }
+    .cat-chip { font-size: 0.78rem; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--muted-beige); background: var(--white); cursor: pointer; color: var(--deep-navy); }
+    .cat-chip.active { background: var(--deep-navy); color: var(--warm-cream); border-color: var(--deep-navy); }
 
-    /* Modal */
-    .modal-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); z-index: 200;
-      align-items: center; justify-content: center; padding: 20px;
-    }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(11, 23, 40, 0.55); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
     .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--white); border-radius: var(--radius-lg); width: 100%; max-width: 600px;
-      padding: 24px; max-height: 90vh; overflow-y: auto;
-    }
+    .modal { background: var(--soft-cream); border: 1.5px solid var(--antique-gold); border-radius: var(--radius-lg); width: 100%; max-width: 600px; padding: 24px; max-height: 90vh; overflow-y: auto; }
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; color: var(--deep-navy); }
-    .form-group input, .form-group select, .form-group textarea {
-      width: 100%; padding: 9px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); font-size: 0.9rem;
-    }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--muted-beige); border-radius: var(--radius-sm); font-size: 0.9rem; background: var(--white); }
 
     @media (max-width: 900px) { .tea-layout { grid-template-columns: 1fr; } }
     @media (max-width: 768px) { .nav-links { display: none; } .hamburger { display: inline-flex; } }
@@ -124,7 +116,7 @@
   <nav class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
-        <span class="brand-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg></span>
+        <span class="brand-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg></span>
         MUNAtlas
       </a>
       <ul class="nav-links">
@@ -151,23 +143,31 @@
 
   <header class="page-header">
     <div class="container header-flex">
-      <div>
-        <h1>Tea Vlog &#9749;</h1>
-        <p style="color: var(--secondary-text);">Everything happening in the MUN circuit.</p>
+      <div style="display:flex; align-items:center; gap:16px;">
+        <div class="sticker" style="transform: rotate(-6deg);" title="Tea Cup">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#14243A" stroke-width="1.8"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+        </div>
+        <div>
+          <h1 style="font-size:2.2rem;">Tea Vlog</h1>
+          <p style="color: var(--muted-blue);">Everything happening in the MUN circuit.</p>
+        </div>
       </div>
-      <button class="btn btn-primary" id="openPostModalBtn">+ Create Post</button>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="sticker" style="transform: rotate(5deg);" title="Speech Bubble">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C5A46D" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <button class="btn btn-primary" id="openPostModalBtn">+ Create Post</button>
+      </div>
     </div>
   </header>
 
   <main class="container tea-layout">
     <section>
-      <div class="toolbar">
-        <div class="sort-tabs" id="sortTabs">
-          <button class="sort-tab active" data-sort="trending">Trending</button>
-          <button class="sort-tab" data-sort="newest">Newest</button>
-          <button class="sort-tab" data-sort="upvoted">Most Upvoted</button>
-          <button class="sort-tab" data-sort="discussed">Most Discussed</button>
-        </div>
+      <div class="sort-tabs" id="sortTabs">
+        <button class="sort-tab active" data-sort="trending">Trending</button>
+        <button class="sort-tab" data-sort="newest">Newest</button>
+        <button class="sort-tab" data-sort="upvoted">Most Upvoted</button>
+        <button class="sort-tab" data-sort="discussed">Most Discussed</button>
       </div>
       <div id="feedContainer"></div>
     </section>
@@ -179,10 +179,10 @@
       </div>
       <div class="sidebar-card" id="guidelines">
         <h3>Community Guidelines</h3>
-        <p style="font-size: 0.85rem; color: var(--secondary-text); margin-bottom: 10px;">
+        <p style="font-size: 0.85rem; color: var(--muted-blue); margin-bottom: 10px;">
           Tea Vlog is a constructive space for the MUN community. Strictly prohibited:
         </p>
-        <ul style="font-size: 0.84rem; color: var(--secondary-text); padding-left: 18px; display: flex; flex-direction: column; gap: 5px;">
+        <ul style="font-size: 0.84rem; color: var(--dark-text); padding-left: 18px; display: flex; flex-direction: column; gap: 5px;">
           <li>Harassment or bullying</li>
           <li>Doxxing or sharing private info</li>
           <li>Impersonation</li>
@@ -193,7 +193,6 @@
     </aside>
   </main>
 
-  <!-- Create Post Modal -->
   <div class="modal-backdrop" id="postModal">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
@@ -230,7 +229,7 @@
           <label for="postLink">Optional Link</label>
           <input type="url" id="postLink" placeholder="https://..." />
         </div>
-        <div id="postPreviewBox" style="display:none; background:var(--pale-blue); padding:12px; border-radius:var(--radius-sm); margin-bottom:14px; font-size:0.88rem;"></div>
+        <div id="postPreviewBox" style="display:none; background:var(--white); border:1px solid var(--muted-beige); padding:12px; border-radius:var(--radius-sm); margin-bottom:14px; font-size:0.88rem;"></div>
         <div style="display:flex; gap:10px; justify-content:flex-end;">
           <button type="button" class="btn btn-secondary" id="previewPostBtn">Preview</button>
           <button type="submit" class="btn btn-primary">Publish Post</button>
@@ -240,86 +239,48 @@
   </div>
 
   <script>
-    const CATEGORIES = [
-      "All",
-      "General MUN Discussion",
-      "Conference Reviews",
-      "Delegate Experiences",
-      "Executive Board Experiences",
-      "MUN Gossip",
-      "Advice and Preparation",
-      "Recruitment and Opportunities",
-      "Memes and Humour"
-    ];
-
+    const CATEGORIES = ["All", "General MUN Discussion", "Conference Reviews", "Delegate Experiences", "Executive Board Experiences", "MUN Gossip", "Advice and Preparation", "Recruitment and Opportunities", "Memes and Humour"];
     let activeCategory = "All";
     let activeSort = "trending";
 
-    function getPosts() {
-      return JSON.parse(localStorage.getItem('munatlas_posts') || '[]');
-    }
-    function savePosts(posts) {
-      localStorage.setItem('munatlas_posts', JSON.stringify(posts));
-    }
+    function getPosts() { return JSON.parse(localStorage.getItem('munatlas_posts') || '[]'); }
+    function savePosts(posts) { localStorage.setItem('munatlas_posts', JSON.stringify(posts)); }
 
     function flairClass(cat) {
       if (cat.includes('Gossip') || cat.includes('Memes')) return 'flair-amber';
       if (cat.includes('Reviews') || cat.includes('Recruitment')) return 'flair-green';
-      if (cat.includes('Executive')) return 'flair-purple';
-      return 'flair-blue';
+      return '';
     }
 
     function renderCategories() {
-      document.getElementById('catList').innerHTML = CATEGORIES.map(c => `
-        <button class="cat-chip ${c === activeCategory ? 'active' : ''}" onclick="setCategory('${c}')">${c}</button>
-      `).join('');
+      document.getElementById('catList').innerHTML = CATEGORIES.map(c => `<button class="cat-chip ${c === activeCategory ? 'active' : ''}" onclick="setCategory('${c}')">${c}</button>`).join('');
     }
-
-    window.setCategory = function(cat) {
-      activeCategory = cat;
-      renderCategories();
-      renderFeed();
-    };
-
+    window.setCategory = function(cat) { activeCategory = cat; renderCategories(); renderFeed(); };
     window.votePost = function(id, delta) {
       const posts = getPosts();
       const p = posts.find(x => x.id === id);
       if (!p) return;
-      if (delta > 0) p.upvotes += 1;
-      else p.downvotes += 1;
-      savePosts(posts);
-      renderFeed();
+      if (delta > 0) p.upvotes += 1; else p.downvotes += 1;
+      savePosts(posts); renderFeed();
     };
-
     window.sharePost = function(id) {
       const url = window.location.origin + window.location.pathname.replace('tea-vlog.html', '') + 'discussion.html?id=' + encodeURIComponent(id);
       navigator.clipboard?.writeText(url);
       alert('Discussion link copied to clipboard!');
     };
-
-    window.reportPost = function(id) {
-      alert('Thank you. This post has been flagged for moderator review in demonstration mode.');
-    };
+    window.reportPost = function() { alert('Thank you. This post has been flagged for moderator review in demonstration mode.'); };
 
     function renderFeed() {
       let posts = getPosts();
-      if (activeCategory !== 'All') {
-        posts = posts.filter(p => p.category === activeCategory);
-      }
-
-      if (activeSort === 'trending') {
-        posts.sort((a, b) => ((b.upvotes - b.downvotes) + b.comments.length * 2) - ((a.upvotes - a.downvotes) + a.comments.length * 2));
-      } else if (activeSort === 'newest') {
-        posts.sort((a, b) => b.date.localeCompare(a.date));
-      } else if (activeSort === 'upvoted') {
-        posts.sort((a, b) => (b.upvotes - b.downvotes) - (a.upvotes - a.downvotes));
-      } else if (activeSort === 'discussed') {
-        posts.sort((a, b) => b.comments.length - a.comments.length);
-      }
+      if (activeCategory !== 'All') posts = posts.filter(p => p.category === activeCategory);
+      if (activeSort === 'trending') posts.sort((a, b) => ((b.upvotes - b.downvotes) + b.comments.length * 2) - ((a.upvotes - a.downvotes) + a.comments.length * 2));
+      else if (activeSort === 'newest') posts.sort((a, b) => b.date.localeCompare(a.date));
+      else if (activeSort === 'upvoted') posts.sort((a, b) => (b.upvotes - b.downvotes) - (a.upvotes - a.downvotes));
+      else if (activeSort === 'discussed') posts.sort((a, b) => b.comments.length - a.comments.length);
 
       const feed = document.getElementById('feedContainer');
       if (posts.length === 0) {
-        feed.innerHTML = '<div class="sidebar-card" style="text-align:center;"><h3>No discussions in this category yet</h3><p style="color:var(--secondary-text);">Be the first to start a thread!</p></div>';
+        feed.innerHTML = '<div class="sidebar-card" style="text-align:center;"><h3>No discussions in this category yet</h3><p style="color:var(--muted-blue);">Be the first to start a thread!</p></div>';
         return;
       }
 
@@ -348,29 +309,22 @@
     document.querySelectorAll('.sort-tab').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.sort-tab').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeSort = btn.dataset.sort;
-        renderFeed();
+        btn.classList.add('active'); activeSort = btn.dataset.sort; renderFeed();
       });
     });
 
     const modal = document.getElementById('postModal');
     document.getElementById('openPostModalBtn').addEventListener('click', () => modal.classList.add('open'));
     document.getElementById('closePostModalBtn').addEventListener('click', () => modal.classList.remove('open'));
-
     document.getElementById('previewPostBtn').addEventListener('click', () => {
       const box = document.getElementById('postPreviewBox');
-      const title = document.getElementById('postTitle').value || '(No title)';
-      const cat = document.getElementById('postCategory').value;
-      const content = document.getElementById('postContent').value || '(No content)';
       box.style.display = 'block';
-      box.innerHTML = `<strong>[${cat}] ${title}</strong><p style="margin-top:6px;">${content}</p>`;
+      box.innerHTML = `<strong>[${document.getElementById('postCategory').value}] ${document.getElementById('postTitle').value || '(No title)'}</strong><p style="margin-top:6px;">${document.getElementById('postContent').value || '(No content)'}</p>`;
     });
-
     document.getElementById('createPostForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const posts = getPosts();
-      const newPost = {
+      posts.unshift({
         id: 'post-' + Date.now(),
         title: document.getElementById('postTitle').value.trim(),
         category: document.getElementById('postCategory').value,
@@ -378,24 +332,14 @@
         date: new Date().toISOString().slice(0, 10),
         content: document.getElementById('postContent').value.trim(),
         link: document.getElementById('postLink').value.trim(),
-        upvotes: 1,
-        downvotes: 0,
-        comments: []
-      };
-      posts.unshift(newPost);
-      savePosts(posts);
-      modal.classList.remove('open');
-      e.target.reset();
-      document.getElementById('postPreviewBox').style.display = 'none';
-      renderFeed();
+        upvotes: 1, downvotes: 0, comments: []
+      });
+      savePosts(posts); modal.classList.remove('open'); e.target.reset();
+      document.getElementById('postPreviewBox').style.display = 'none'; renderFeed();
     });
+    document.getElementById('hamburgerBtn').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('open'));
 
-    document.getElementById('hamburgerBtn').addEventListener('click', () => {
-      document.getElementById('mobileMenu').classList.toggle('open');
-    });
-
-    renderCategories();
-    renderFeed();
+    renderCategories(); renderFeed();
   </script>
 </body>
 </html>

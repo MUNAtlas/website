@@ -6,38 +6,39 @@
   <title>Contact &amp; Promotion — MUNAtlas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --un-blue: #009EDB; --deep-navy: #003366; --white: #FFFFFF; --pale-blue: #F2F8FC;
-      --border-subtle: #E4E7EC; --dark-text: #202B38; --secondary-text: #667085;
-      --radius-sm: 6px; --radius-lg: 14px;
+      --deep-navy: #14243A; --dark-navy: #0B1728; --warm-cream: #F5F0E6; --soft-cream: #FAF8F2;
+      --muted-beige: #E8DFCF; --antique-gold: #C5A46D; --muted-blue: #71869B; --dark-text: #202B38; --white: #FFFFFF;
+      --radius-sm: 4px; --radius-md: 8px; --shadow-paper: 0 4px 18px rgba(11, 23, 40, 0.06);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', sans-serif; color: var(--dark-text); background: #F8FAFC; line-height: 1.6; overflow-x: hidden; }
-    h1, h2 { font-family: 'Manrope', sans-serif; color: var(--deep-navy); }
+    body { font-family: 'Inter', sans-serif; color: var(--dark-text); background: var(--warm-cream); line-height: 1.6; overflow-x: hidden; }
+    h1, h2 { font-family: 'Playfair Display', Georgia, serif; color: var(--dark-navy); }
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font-family: inherit; }
     .container { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 24px; }
 
-    .navbar { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-subtle); }
-    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 68px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--deep-navy); }
-    .brand-icon { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, var(--deep-navy), var(--un-blue)); display: grid; place-items: center; color: var(--white); }
-    .nav-links { display: flex; align-items: center; gap: 6px; list-style: none; }
-    .nav-links a { padding: 8px 13px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 500; color: var(--secondary-text); }
-    .nav-links a.active { color: var(--un-blue); background: var(--pale-blue); font-weight: 600; }
-    .hamburger { display: none; background: none; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 8px; cursor: pointer; }
-    .mobile-menu { display: none; flex-direction: column; padding: 12px 24px 20px; border-top: 1px solid var(--border-subtle); background: var(--white); gap: 4px; }
+    .navbar { position: sticky; top: 0; z-index: 100; background: var(--deep-navy); color: var(--warm-cream); border-bottom: 2px solid var(--antique-gold); }
+    .nav-inner { max-width: 1180px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-family: 'Playfair Display', serif; font-weight: 800; font-size: 1.4rem; color: var(--warm-cream); }
+    .brand-icon { width: 36px; height: 36px; border-radius: 6px; background: var(--warm-cream); color: var(--deep-navy); display: grid; place-items: center; border: 1px solid var(--antique-gold); }
+    .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+    .nav-links a { padding: 8px 13px; border-radius: var(--radius-sm); font-size: 0.88rem; font-weight: 500; color: #D8D2C5; }
+    .nav-links a.active { color: var(--antique-gold); background: rgba(245, 240, 230, 0.12); font-weight: 600; }
+    .hamburger { display: none; background: none; border: 1px solid rgba(245, 240, 230, 0.3); border-radius: var(--radius-sm); padding: 7px; cursor: pointer; color: var(--warm-cream); }
+    .mobile-menu { display: none; flex-direction: column; padding: 12px 24px 20px; border-top: 1px solid rgba(245, 240, 230, 0.15); background: var(--deep-navy); gap: 4px; }
     .mobile-menu.open { display: flex; }
-    .mobile-menu a { padding: 11px 12px; border-radius: var(--radius-sm); font-weight: 500; }
+    .mobile-menu a { padding: 10px 12px; border-radius: var(--radius-sm); font-weight: 500; color: #D8D2C5; }
+    .mobile-menu a.active { color: var(--antique-gold); }
 
-    .card { background: var(--white); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 32px; margin: 36px 0 64px; }
+    .card { background: var(--soft-cream); border: 1px solid var(--muted-beige); border-radius: var(--radius-md); padding: 32px; margin: 36px 0 64px; box-shadow: var(--shadow-paper); }
     .form-group { margin-bottom: 16px; }
     .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--deep-navy); }
-    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); font-size: 0.9rem; }
-    .btn-primary { background: var(--un-blue); color: var(--white); padding: 12px 22px; border: none; border-radius: var(--radius-sm); font-weight: 600; cursor: pointer; font-size: 0.95rem; }
-    .success-box { display: none; background: #ECFDF3; border: 1px solid #ABEFC6; color: #027A48; padding: 16px; border-radius: var(--radius-sm); margin-bottom: 18px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--muted-beige); border-radius: var(--radius-sm); font-size: 0.9rem; background: var(--white); }
+    .btn-primary { background: var(--deep-navy); color: var(--warm-cream); padding: 12px 22px; border: none; border-radius: var(--radius-sm); font-weight: 600; cursor: pointer; font-size: 0.95rem; }
+    .success-box { display: none; background: #E6F4EA; border: 1px solid #CEEAD6; color: #137333; padding: 16px; border-radius: var(--radius-sm); margin-bottom: 18px; }
 
     @media (max-width: 768px) { .nav-links { display: none; } .hamburger { display: inline-flex; } }
   </style>
@@ -46,7 +47,7 @@
   <nav class="navbar">
     <div class="nav-inner">
       <a href="index.html" class="brand">
-        <span class="brand-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg></span>
+        <span class="brand-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg></span>
         MUNAtlas
       </a>
       <ul class="nav-links">
@@ -74,21 +75,15 @@
   <main class="container">
     <div class="card">
       <h1 style="margin-bottom: 8px;">Contact &amp; Promotion</h1>
-      <p style="color: var(--secondary-text); margin-bottom: 24px;">Promote your MUN, update an existing listing, report incorrect details, or discuss partnerships.</p>
+      <p style="color: var(--muted-blue); margin-bottom: 24px;">Promote your MUN, update an existing listing, report incorrect details, or discuss partnerships.</p>
 
       <div class="success-box" id="contactSuccess">
         Thank you! Your message has been recorded in demonstration mode.
       </div>
 
       <form id="contactForm">
-        <div class="form-group">
-          <label for="cName">Name *</label>
-          <input type="text" id="cName" required placeholder="Your full name" />
-        </div>
-        <div class="form-group">
-          <label for="cEmail">Email *</label>
-          <input type="email" id="cEmail" required placeholder="you@example.com" />
-        </div>
+        <div class="form-group"><label for="cName">Name *</label><input type="text" id="cName" required placeholder="Your full name" /></div>
+        <div class="form-group"><label for="cEmail">Email *</label><input type="email" id="cEmail" required placeholder="you@example.com" /></div>
         <div class="form-group">
           <label for="cSubject">Subject *</label>
           <select id="cSubject" required>
@@ -99,10 +94,7 @@
             <option value="Discuss Partnerships">Discuss Partnerships</option>
           </select>
         </div>
-        <div class="form-group">
-          <label for="cMsg">Message *</label>
-          <textarea id="cMsg" rows="5" required placeholder="Share details about your conference or inquiry..."></textarea>
-        </div>
+        <div class="form-group"><label for="cMsg">Message *</label><textarea id="cMsg" rows="5" required placeholder="Share details about your conference or inquiry..."></textarea></div>
         <button type="submit" class="btn-primary">Send Message</button>
       </form>
     </div>
@@ -114,9 +106,7 @@
       document.getElementById('contactSuccess').style.display = 'block';
       e.target.reset();
     });
-    document.getElementById('hamburgerBtn').addEventListener('click', () => {
-      document.getElementById('mobileMenu').classList.toggle('open');
-    });
+    document.getElementById('hamburgerBtn').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('open'));
   </script>
 </body>
 </html>
