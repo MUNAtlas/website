@@ -289,12 +289,21 @@
       const el = document.getElementById('pendingList');
       if (!pending.length) { el.innerHTML = '<p class="meta">No pending submissions.</p>'; return; }
       el.innerHTML = pending.map(p => `
-        <div class="item-row">
-          <div>
-            <strong>${p.name}</strong>
-            <div class="meta">${p.city} • ${p.venue} • ${p.startDate}</div>
+        <div class="item-row" style="align-items:flex-start;">
+          <div style="flex:1; min-width:260px;">
+            <strong style="font-size:1.05rem;">${p.name}</strong>
+            <div class="meta" style="margin:4px 0 8px;">
+              <strong>City:</strong> ${p.city} • <strong>Venue:</strong> ${p.venue || 'N/A'}<br/>
+              <strong>Dates:</strong> ${p.startDate} to ${p.endDate || 'N/A'}<br/>
+              ${p.website ? `<strong>Website:</strong> <a href="${p.website}" target="_blank" style="color:var(--deep-navy); text-decoration:underline;">${p.website}</a><br/>` : ''}
+              ${p.instagram ? `<strong>Instagram:</strong> <a href="${p.instagram}" target="_blank" style="color:var(--deep-navy); text-decoration:underline;">${p.instagram}</a><br/>` : ''}
+              ${p.email ? `<strong>Email:</strong> ${p.email}<br/>` : ''}
+              ${p.logo ? `<strong>Logo URL:</strong> ${p.logo}<br/>` : ''}
+            </div>
+            ${p.description ? `<p style="font-size:0.88rem; margin-bottom:4px;"><strong>Description:</strong> ${p.description}</p>` : ''}
+            ${p.extra ? `<p style="font-size:0.84rem; color:var(--muted-blue);"><strong>Additional Info:</strong> ${p.extra}</p>` : ''}
           </div>
-          <div style="display:flex; gap:8px;">
+          <div style="display:flex; gap:8px; flex-shrink:0;">
             <button class="btn btn-success" onclick="approvePending('${p.id}')">Approve</button>
             <button class="btn btn-danger" onclick="rejectPending('${p.id}')">Reject</button>
           </div>
