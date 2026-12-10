@@ -275,6 +275,11 @@
   <script>
     const muns = JSON.parse(localStorage.getItem('munatlas_muns') || '[]');
     const today = new Date().toISOString().slice(0, 10);
+    function fmtDate(d) {
+      if (!d || !d.includes('-')) return d || '';
+      const [y, m, day] = d.split('-');
+      return `${day}/${m}/${y}`;
+    }
 
     const els = {
       search: document.getElementById('searchInput'),
@@ -355,7 +360,7 @@
               </div>
             </div>
             <h3>${m.name}</h3>
-            <div class="mun-date-serif">${m.startDate} to ${m.endDate}</div>
+            <div class="mun-date-serif">${fmtDate(m.startDate)} to ${fmtDate(m.endDate)}</div>
             <div class="mun-meta">
               <span>${m.city} • ${m.venue}</span>
               <span>${m.type}</span>

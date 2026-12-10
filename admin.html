@@ -203,6 +203,12 @@
     const SUPABASE_ANON_KEY = "sb_publishable_66I2n9vEF-cPzUWIWIC8ig_F5-ARtcM";
     const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
+    function fmtDate(d) {
+      if (!d || !d.includes('-')) return d || 'N/A';
+      const [y, m, day] = d.split('-');
+      return `${day}/${m}/${y}`;
+    }
+
     function switchTab(name, btn) {
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -220,7 +226,7 @@
         <div class="item-row">
           <div>
             <strong>${m.name}</strong>
-            <div class="meta">${m.city} • ${m.startDate} to ${m.endDate} • ${m.regStatus}</div>
+            <div class="meta">${m.city} • ${fmtDate(m.startDate)} to ${fmtDate(m.endDate)} • ${m.regStatus}</div>
           </div>
           <button class="btn btn-danger" onclick="deleteMun('${m.id}')">Delete</button>
         </div>
@@ -272,12 +278,12 @@
       { id: "ind-vibgyor", name: "VIBGYOR MUN", city: "Bengaluru", venue: "VIBGYOR High", startDate: "2027-06-18", endDate: "2027-06-20", website: "https://vibgyormun.com", instagram: "https://instagram.com/vibgyormun", email: "", description: "Annual multi-chapter school network conference focused on global sustainability goals and diplomacy." },
       { id: "ind-manamun", name: "MANA MUN", city: "Hyderabad", venue: "Hyderabad", startDate: "2027-03-12", endDate: "2027-03-14", website: "https://manamun.in", instagram: "https://instagram.com/manamun", email: "", description: "Prominent Hyderabad circuit MUN conference for school and collegiate delegates." },
       { id: "ind-iimun", name: "I.I.M.U.N. (Indian Model United Nations)", city: "Mumbai", venue: "Pan-India Chapters", startDate: "2027-04-10", endDate: "2027-04-12", website: "https://iimun.in", instagram: "https://instagram.com/iimunofficial", email: "", description: "Youth-run organization hosting multi-day MUN conference chapters across 100+ Indian cities." },
-      { id: "ind-nmmun-2027", name: "NM MUN 2027", city: "Hyderabad", venue: "Hyderabad", startDate: "2027-01-08", endDate: "2027-01-09", website: "https://mymun.com/conferences/nm-mun-2027", instagram: "https://instagram.com/nmmun.hyd", email: "", description: "High School Model United Nations conference in Hyderabad (Jan 8–9, 2027)." },
-      { id: "ind-conventus-2027", name: "Conventus MUN 2027", city: "Greater Noida", venue: "Greater Noida", startDate: "2027-02-20", endDate: "2027-02-21", website: "https://mymun.com/conferences/conventus-mun-2027", instagram: "https://instagram.com/conventusmun", email: "", description: "Middle/High School & University MUN conference in Greater Noida (Feb 20–21, 2027)." },
-      { id: "ind-bharat-2027", name: "BHARAT MUN 2027", city: "Online", venue: "Online", startDate: "2027-05-02", endDate: "2027-05-03", website: "https://mymun.com/conferences/bharat-mun-2027", instagram: "https://instagram.com/bharatmun", email: "", description: "Online High School & University MUN conference (May 2–3, 2027)." },
-      { id: "ind-icmun-2027", name: "ICMUN 2027", city: "New Delhi", venue: "New Delhi", startDate: "2027-05-15", endDate: "2027-05-16", website: "https://mymun.com/conferences/icmun-2027", instagram: "https://instagram.com/icmun.delhi", email: "", description: "Middle/High School & University MUN conference in New Delhi (May 15–16, 2027)." },
-      { id: "ind-bstmun-2027", name: "Bstmun 2027", city: "Karnal", venue: "Karnal, Haryana", startDate: "2027-07-10", endDate: "2027-07-11", website: "https://mymun.com/conferences/bstmun-2027", instagram: "https://instagram.com/bstmun", email: "", description: "High School MUN conference in Karnal (Jul 10–11, 2027)." },
-      { id: "ind-cyfmun-2027", name: "CYFMUN 2027", city: "Kolkata", venue: "Kolkata", startDate: "2027-05-29", endDate: "2027-05-30", website: "https://mymun.com/conferences/cyfmun-2027", instagram: "https://instagram.com/cyfmun", email: "", description: "Model UN conference in Kolkata for middle school, high school, and university students (May 29–30, 2027)." }
+      { id: "ind-nmmun-2027", name: "NM MUN 2027", city: "Hyderabad", venue: "Hyderabad", startDate: "2027-01-08", endDate: "2027-01-09", website: "", instagram: "https://instagram.com/nmmun.hyd", email: "", description: "High School Model United Nations conference in Hyderabad (08/01/2027–09/01/2027)." },
+      { id: "ind-conventus-2027", name: "Conventus MUN 2027", city: "Greater Noida", venue: "Greater Noida", startDate: "2027-02-20", endDate: "2027-02-21", website: "", instagram: "https://instagram.com/conventusmun", email: "", description: "Middle/High School & University MUN conference in Greater Noida (20/02/2027–21/02/2027)." },
+      { id: "ind-bharat-2027", name: "BHARAT MUN 2027", city: "Online", venue: "Online", startDate: "2027-05-02", endDate: "2027-05-03", website: "", instagram: "https://instagram.com/bharatmun", email: "", description: "Online High School & University MUN conference (02/05/2027–03/05/2027)." },
+      { id: "ind-icmun-2027", name: "ICMUN 2027", city: "New Delhi", venue: "New Delhi", startDate: "2027-05-15", endDate: "2027-05-16", website: "", instagram: "https://instagram.com/icmun.delhi", email: "", description: "Middle/High School & University MUN conference in New Delhi (15/05/2027–16/05/2027)." },
+      { id: "ind-bstmun-2027", name: "Bstmun 2027", city: "Karnal", venue: "Karnal, Haryana", startDate: "2027-07-10", endDate: "2027-07-11", website: "", instagram: "https://instagram.com/bstmun", email: "", description: "High School MUN conference in Karnal (10/07/2027–11/07/2027)." },
+      { id: "ind-cyfmun-2027", name: "CYFMUN 2027", city: "Kolkata", venue: "Kolkata", startDate: "2027-05-29", endDate: "2027-05-30", website: "", instagram: "https://instagram.com/cyfmun", email: "", description: "Model UN conference in Kolkata for middle school, high school, and university students (29/05/2027–30/05/2027)." }
     ];
     const seedMap = new Map(SEED_INDIA_MUNS.map(x => [x.id, x]));
     const existingPending = JSON.parse(localStorage.getItem('munatlas_pending_muns') || '[]').map(x => seedMap.get(x.id) || x);
@@ -295,7 +301,7 @@
             <strong style="font-size:1.05rem;">${p.name}</strong>
             <div class="meta" style="margin:4px 0 8px;">
               <strong>City:</strong> ${p.city} • <strong>Venue:</strong> ${p.venue || 'N/A'}<br/>
-              <strong>Dates:</strong> ${p.startDate} to ${p.endDate || 'N/A'}<br/>
+              <strong>Dates:</strong> ${fmtDate(p.startDate)} to ${fmtDate(p.endDate)}<br/>
               ${p.website ? `<strong>Website:</strong> <a href="${p.website}" target="_blank" style="color:var(--deep-navy); text-decoration:underline;">${p.website}</a><br/>` : ''}
               ${p.instagram ? `<strong>Instagram:</strong> <a href="${p.instagram}" target="_blank" style="color:var(--deep-navy); text-decoration:underline;">${p.instagram}</a><br/>` : ''}
               ${p.email ? `<strong>Email:</strong> ${p.email}<br/>` : ''}
@@ -365,7 +371,10 @@
 
     window.deleteTeaPost = async function(id) {
       if (!confirm('Delete this Tea Vlog post?')) return;
-      if (sb) await sb.from('tea_posts').delete().eq('id', id);
+      if (sb) {
+        const { error } = await sb.from('tea_posts').delete().eq('id', id);
+        if (error) alert('Supabase delete error: ' + error.message);
+      }
       const local = JSON.parse(localStorage.getItem('munatlas_posts') || '[]').filter(p => p.id !== id);
       localStorage.setItem('munatlas_posts', JSON.stringify(local));
       loadTeaVlog();
@@ -373,7 +382,10 @@
 
     window.deleteTeaComment = async function(id) {
       if (!confirm('Delete this comment?')) return;
-      if (sb) await sb.from('tea_comments').delete().eq('id', id);
+      if (sb) {
+        const { error } = await sb.from('tea_comments').delete().eq('id', id);
+        if (error) alert('Supabase delete error: ' + error.message);
+      }
       loadTeaVlog();
     };
 

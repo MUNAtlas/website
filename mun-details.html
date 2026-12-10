@@ -148,6 +148,11 @@
     const id = params.get('id');
     const muns = JSON.parse(localStorage.getItem('munatlas_muns') || '[]');
     const mun = muns.find(m => m.id === id) || muns[0];
+    function fmtDate(d) {
+      if (!d || !d.includes('-')) return d || '';
+      const [y, m, day] = d.split('-');
+      return `${day}/${m}/${y}`;
+    }
 
     if (!mun) {
       document.body.innerHTML = '<div class="container" style="padding:80px 24px; text-align:center;"><h1>Conference not found</h1><p style="margin:12px 0;"><a href="explore.html" style="color:var(--deep-navy); text-decoration:underline;">Return to Explore MUNs</a></p></div>';
@@ -177,7 +182,7 @@
       document.getElementById('snapshotRows').innerHTML = `
         <div class="info-row"><span class="info-label">City</span><span class="info-val">${mun.city}</span></div>
         <div class="info-row"><span class="info-label">Venue</span><span class="info-val">${mun.venue}</span></div>
-        <div class="info-row"><span class="info-label">Dates</span><span class="info-val">${mun.startDate} to ${mun.endDate}</span></div>
+        <div class="info-row"><span class="info-label">Dates</span><span class="info-val">${fmtDate(mun.startDate)} to ${fmtDate(mun.endDate)}</span></div>
         <div class="info-row"><span class="info-label">Type</span><span class="info-val">${mun.type}</span></div>
         <div class="info-row"><span class="info-label">Average Rating</span><span class="info-val">&#9733; ${mun.rating.toFixed(1)} (${mun.reviewCount})</span></div>
         <div class="info-row"><span class="info-label">Contact</span><span class="info-val">${mun.email || 'Not provided'}</span></div>

@@ -758,8 +758,14 @@
       }
     ];
 
-    if (!localStorage.getItem('munatlas_muns')) localStorage.setItem('munatlas_muns', JSON.stringify(DEMO_MUNS));
-    if (!localStorage.getItem('munatlas_posts')) localStorage.setItem('munatlas_posts', JSON.stringify(DEMO_POSTS));
+    if (!localStorage.getItem('munatlas_muns')) localStorage.setItem('munatlas_muns', JSON.stringify([]));
+    if (!localStorage.getItem('munatlas_posts')) localStorage.setItem('munatlas_posts', JSON.stringify([]));
+
+    function fmtDate(d) {
+      if (!d || !d.includes('-')) return d || '';
+      const [y, m, day] = d.split('-');
+      return `${day}/${m}/${y}`;
+    }
 
     const muns = JSON.parse(localStorage.getItem('munatlas_muns') || '[]');
     const posts = JSON.parse(localStorage.getItem('munatlas_posts') || '[]');
@@ -784,7 +790,7 @@
             <h3>${m.name}</h3>
             <div class="mun-meta">
               <span>${m.city} • ${m.venue}</span>
-              <span>${m.startDate} to ${m.endDate}</span>
+              <span>${fmtDate(m.startDate)} to ${fmtDate(m.endDate)}</span>
             </div>
             <p class="mun-desc">${m.shortDesc}</p>
           </div>
