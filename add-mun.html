@@ -46,6 +46,17 @@
   </style>
 </head>
 <body>
+  <div id="accessGate" style="position:fixed; inset:0; z-index:9999; background:var(--warm-cream); display:flex; align-items:center; justify-content:center; padding:24px;">
+    <div class="card" style="max-width:420px; width:100%; text-align:center; margin:0;">
+      <h2 style="margin-bottom:8px;">Restricted Access</h2>
+      <p style="color:var(--muted-blue); font-size:0.9rem; margin-bottom:18px;">Enter the collaboration access code to add an MUN.</p>
+      <form id="gateForm">
+        <input type="password" id="gateCode" required placeholder="Access code..." style="width:100%; padding:10px 12px; border:1px solid var(--muted-beige); border-radius:var(--radius-sm); margin-bottom:12px; font-size:0.95rem;" />
+        <button type="submit" class="btn-primary" style="width:100%;">Unlock</button>
+        <p id="gateError" style="color:#DC2626; font-size:0.82rem; margin-top:10px; display:none;">Incorrect access code.</p>
+      </form>
+    </div>
+  </div>
   <nav class="navbar">
     <div class="nav-inner">
       <a href="index.html" class="brand">
@@ -116,6 +127,21 @@
   </footer>
 
   <script>
+    (function() {
+      const CODE = "safalpariveshcollaboration123";
+      const gate = document.getElementById('accessGate');
+      if (sessionStorage.getItem('munatlas_unlocked') === '1') { gate.style.display = 'none'; }
+      document.getElementById('gateForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (document.getElementById('gateCode').value === CODE) {
+          sessionStorage.setItem('munatlas_unlocked', '1');
+          gate.style.display = 'none';
+        } else {
+          document.getElementById('gateError').style.display = 'block';
+        }
+      });
+    })();
+
     document.getElementById('addMunForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const pending = JSON.parse(localStorage.getItem('munatlas_pending_muns') || '[]');
