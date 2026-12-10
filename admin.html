@@ -264,6 +264,26 @@
     });
 
     // --- Pending ---
+    const SEED_INDIA_MUNS = [
+      { id: "ind-hmun", name: "Harvard Model United Nations (HMUN) India", city: "Bengaluru", venue: "Bengaluru (Flagship)", startDate: "2027-08-14", endDate: "2027-08-17", website: "https://hmunindia.org", instagram: "", email: "", description: "Co-produced by the Harvard International Relations Council and Worldview Education; flagship high school conference in Bengaluru." },
+      { id: "ind-mumbaimun", name: "Mumbai MUN (NMIMS MPSTME)", city: "Mumbai", venue: "NMIMS MPSTME Campus", startDate: "2027-02-20", endDate: "2027-02-22", website: "https://mumbaimun.com", instagram: "", email: "", description: "Annual collegiate and high-school MUN hosted by MPSTME, NMIMS in Mumbai." },
+      { id: "ind-cmun", name: "Cathedral & John Connon School MUN (CMUN)", city: "Mumbai", venue: "Cathedral & John Connon School", startDate: "2027-07-16", endDate: "2027-07-18", website: "https://example.com", instagram: "", email: "", description: "One of India's oldest and most competitive legacy high-school MUN conferences." },
+      { id: "ind-delhimun", name: "Delhi MUN", city: "New Delhi", venue: "New Delhi", startDate: "2027-01-30", endDate: "2027-02-01", website: "https://delhimun.in", instagram: "", email: "", description: "Flagship Delhi NCR conference featuring UN committees, AIPPM, and Indian Parliament simulations." },
+      { id: "ind-vibgyor", name: "VIBGYOR MUN", city: "Bengaluru", venue: "VIBGYOR High", startDate: "2027-06-18", endDate: "2027-06-20", website: "https://vibgyormun.com", instagram: "", email: "", description: "Annual multi-chapter school network conference focused on global sustainability goals and diplomacy." },
+      { id: "ind-manamun", name: "MANA MUN", city: "Hyderabad", venue: "Hyderabad", startDate: "2027-03-12", endDate: "2027-03-14", website: "https://manamun.in", instagram: "", email: "", description: "Prominent Hyderabad circuit MUN conference for school and collegiate delegates." },
+      { id: "ind-iimun", name: "I.I.M.U.N. (Indian Model United Nations)", city: "Mumbai", venue: "Pan-India Chapters", startDate: "2027-04-10", endDate: "2027-04-12", website: "https://iimun.in", instagram: "", email: "", description: "Youth-run organization hosting multi-day MUN conference chapters across 100+ Indian cities." },
+      { id: "ind-nmmun-2027", name: "NM MUN 2027", city: "Hyderabad", venue: "Hyderabad", startDate: "2027-01-08", endDate: "2027-01-09", website: "https://mymun.com", instagram: "", email: "", description: "High School Model United Nations conference in Hyderabad (Jan 8–9, 2027)." },
+      { id: "ind-conventus-2027", name: "Conventus MUN 2027", city: "Greater Noida", venue: "Greater Noida", startDate: "2027-02-20", endDate: "2027-02-21", website: "https://mymun.com", instagram: "", email: "", description: "Middle/High School & University MUN conference in Greater Noida (Feb 20–21, 2027)." },
+      { id: "ind-bharat-2027", name: "BHARAT MUN 2027", city: "Online", venue: "Online", startDate: "2027-05-02", endDate: "2027-05-03", website: "https://mymun.com", instagram: "", email: "", description: "Online High School & University MUN conference (May 2–3, 2027)." },
+      { id: "ind-icmun-2027", name: "ICMUN 2027", city: "New Delhi", venue: "New Delhi", startDate: "2027-05-15", endDate: "2027-05-16", website: "https://mymun.com", instagram: "", email: "", description: "Middle/High School & University MUN conference in New Delhi (May 15–16, 2027)." },
+      { id: "ind-bstmun-2027", name: "Bstmun 2027", city: "Karnal", venue: "Karnal, Haryana", startDate: "2027-07-10", endDate: "2027-07-11", website: "https://mymun.com", instagram: "", email: "", description: "High School MUN conference in Karnal (Jul 10–11, 2027)." },
+      { id: "ind-cyfmun-2027", name: "CYFMUN 2027", city: "Kolkata", venue: "Kolkata", startDate: "2027-05-29", endDate: "2027-05-30", website: "https://mymun.com", instagram: "", email: "", description: "Model UN conference in Kolkata for middle school, high school, and university students (May 29–30, 2027)." }
+    ];
+    const existingPending = JSON.parse(localStorage.getItem('munatlas_pending_muns') || '[]');
+    const existingIds = new Set(existingPending.map(x => x.id));
+    const mergedPending = [...existingPending, ...SEED_INDIA_MUNS.filter(x => !existingIds.has(x.id))];
+    localStorage.setItem('munatlas_pending_muns', JSON.stringify(mergedPending));
+
     function renderPending() {
       const pending = JSON.parse(localStorage.getItem('munatlas_pending_muns') || '[]');
       const el = document.getElementById('pendingList');
